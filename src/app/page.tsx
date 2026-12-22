@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ContactBands } from "@/components/ContactBands";
 import { EventRow } from "@/components/EventRow";
-import { HeroWeave } from "@/components/HeroWeave";
+import { LabScene } from "@/components/LabScene";
 import { Portrait } from "@/components/Portrait";
 import { events } from "@/content/events";
 import { leaders } from "@/content/team";
@@ -12,7 +12,7 @@ export default function Home() {
       <section className="hero tone-blue">
         <h1 className="display display--xl">IEEE Computer Society BUET</h1>
         <p className="lead hero__line">The student chapter for people at BUET who like computers a little too much.</p>
-        <HeroWeave />
+        <LabScene />
       </section>
 
       <section className="statement tone-cyan">

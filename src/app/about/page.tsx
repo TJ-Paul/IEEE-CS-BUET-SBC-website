@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ContactBands } from "@/components/ContactBands";
+import { Crowd } from "@/components/Crowd";
 import { Poster } from "@/components/Poster";
 import { branchAwards } from "@/content/site";
 
@@ -14,10 +15,13 @@ const work = [
 export default function About() {
   return (
     <>
-      <section className="intro tone-blue">
+      <section className="intro intro--about tone-blue">
         <h1 className="display display--xl">About us</h1>
-        <p className="lead intro__lead">We are the IEEE Computer Society at BUET: a chapter run by students, for students.</p>
-        <p className="intro__text">The IEEE Computer Society is the part of IEEE devoted to computing. Our chapter brings it to campus, with events you can walk into and people to learn alongside.</p>
+        <div className="intro__pair">
+          <p className="lead intro__lead">We are the IEEE Computer Society at BUET: a chapter run by students, for students.</p>
+          <p className="intro__text">The IEEE Computer Society is the part of IEEE devoted to computing. Our chapter brings it to campus, with events you can walk into and people to learn alongside.</p>
+        </div>
+        <Crowd />
       </section>
 
       <section className="tone-sky section">

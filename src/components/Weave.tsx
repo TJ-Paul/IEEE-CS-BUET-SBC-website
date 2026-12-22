@@ -1,7 +1,7 @@
-import { ink, rng } from "./paper";
+import { rng } from "./paper";
 
 /**
- * The chapter's signature pattern. It is a real algorithm: `lines` values start
+ * Line pattern behind the menu and footer. It is a real algorithm: `lines` values start
  * shuffled on the left, and each column is one pass of an odd-even sort.
  */
 function sortPasses(lines: number, seed: number) {
@@ -20,14 +20,14 @@ function sortPasses(lines: number, seed: number) {
 }
 
 export function Weave({ lines, seed, width, height, vertical = false, thin }: {
-  lines: number; seed: number; width: number; height: number; vertical?: boolean; thin?: string;
+  lines: number; seed: number; width: number; height: number; vertical?: boolean; thin: string;
 }) {
   const passes = sortPasses(lines, seed);
   const long = vertical ? height : width;
   const short = vertical ? width : height;
   const gap = short / lines;
   const lead = long * 0.05;
-  const step = (long * (thin ? 0.95 : 0.78)) / Math.max(1, passes.length - 1);
+  const step = (long * 0.95) / Math.max(1, passes.length - 1);
   const pt = (a: number, b: number) => (vertical ? `${b.toFixed(1)} ${a.toFixed(1)}` : `${a.toFixed(1)} ${b.toFixed(1)}`);
 
   const paths = Array.from({ length: lines }, (_, value) => {
@@ -41,19 +41,9 @@ export function Weave({ lines, seed, width, height, vertical = false, thin }: {
     return `M${d.join("L")}`;
   });
 
-  const bands = [ink.white, ink.sky, ink.mist, ink.cyan, ink.orange];
   return (
-    <svg className="weave" viewBox={`0 0 ${width} ${height}`} preserveAspectRatio={thin ? "xMidYMid slice" : "none"} aria-hidden="true" focusable="false">
-      {paths.map((d, i) =>
-        thin ? (
-          <path key={i} d={d} fill="none" stroke={thin} strokeWidth="1.5" />
-        ) : (
-          <g key={i} fill="none" strokeLinejoin="bevel">
-            <path d={d} stroke={ink.blue} strokeWidth={gap * 0.98} />
-            <path d={d} stroke={bands[Math.floor((i / lines) * bands.length)]} strokeWidth={gap * 0.74} />
-          </g>
-        ),
-      )}
+    <svg className="weave" viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      {paths.map((d, i) => <path key={i} d={d} fill="none" stroke={thin} strokeWidth="1.5" />)}
     </svg>
   );
 }
