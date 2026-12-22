@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
+import { asset } from "@/content/asset";
 import { site } from "@/content/site";
 import { Arrow } from "./Arrow";
 import { Weave } from "./Weave";
@@ -44,7 +45,7 @@ export function SiteHeader() {
         <span className="bar__fill" ref={fill} />
         <Link href="/" className="bar__home" aria-label="IEEE CS BUET, home"><Mark /></Link>
         <Link href="/contact#join" className="bar__join">Join the chapter</Link>
-        <a href="https://www.ieee.org/" className="bar__ieee"><Image {...site.ieeeLogo} alt="IEEE" unoptimized loading="eager" /></a>
+        <a href="https://www.ieee.org/" className="bar__ieee"><Image {...site.ieeeLogo} src={asset(site.ieeeLogo.src)} alt="IEEE" unoptimized loading="eager" /></a>
         <button type="button" className="bar__toggle" aria-label="Open menu" aria-haspopup="dialog" onClick={() => menu.current?.showModal()}>
           <svg viewBox="0 0 40 26" aria-hidden="true"><path fill="currentColor" d="M0 1 39 0 40 9 1 10ZM1 17 40 16 39 25 0 26Z" /></svg>
         </button>

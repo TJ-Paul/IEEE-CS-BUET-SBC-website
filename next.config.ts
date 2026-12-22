@@ -1,4 +1,14 @@
 import type { NextConfig } from "next";
 
-const config: NextConfig = { devIndicators: false };
+// GitHub Pages serves plain files from a subfolder. Everywhere else this is a normal Next.js app.
+const pages: NextConfig = process.env.PAGES_EXPORT
+  ? {
+      output: "export",
+      basePath: process.env.NEXT_PUBLIC_BASE_PATH || undefined,
+      trailingSlash: true,
+      images: { unoptimized: true },
+    }
+  : {};
+
+const config: NextConfig = { devIndicators: false, ...pages };
 export default config;

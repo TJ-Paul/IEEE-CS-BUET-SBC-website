@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { asset } from "@/content/asset";
 import type { Member } from "@/content/team";
 import { cut, disc, ink, rect } from "./paper";
 
@@ -14,7 +15,7 @@ const looks = [
 /** Stand-in portrait. Swaps itself for a real photo as soon as `member.photo` is set. */
 export function Portrait({ member, index, sizes }: { member: Member; index: number; sizes: string }) {
   if (member.photo) {
-    return <Image className="portrait" src={member.photo} alt={member.name.join(" ")} width={800} height={800} sizes={sizes} />;
+    return <Image className="portrait" src={asset(member.photo)} alt={member.name.join(" ")} width={800} height={800} sizes={sizes} />;
   }
   // Each time round the list, hairstyles meet a different set of colours.
   const round = Math.floor(index / looks.length);

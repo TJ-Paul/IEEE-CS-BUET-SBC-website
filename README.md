@@ -27,6 +27,13 @@ To add a photo, put a square image in `public/team/` and set `photo: "/team/file
 
 The contact forms open the visitor's email app. They do not store anything yet.
 
+## Demo on GitHub Pages
+
+Every push to `main` publishes a demo through `.github/workflows/pages.yml`. In the repository, set
+**Settings > Pages > Source** to **GitHub Actions** once. The demo carries a "Demo" label and asks search engines not to list it.
+
+For files in `public/`, wrap the path in `asset()` from `src/content/asset.ts` so it works in the demo's subfolder.
+
 ## Design
 
 Colours come from the IEEE Color Guide and live at the top of `src/app/globals.css` and in `src/components/paper.ts`.
