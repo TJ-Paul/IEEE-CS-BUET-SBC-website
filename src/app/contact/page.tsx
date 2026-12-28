@@ -1,17 +1,25 @@
 import type { Metadata } from "next";
-import { ContactPanels } from "@/components/ContactPanels";
+import { ContactForm } from "@/components/ContactForm";
+import { PageHeader } from "@/components/PageHeader";
 import { site } from "@/content/site";
 
-export const metadata: Metadata = { title: "Contact", description: "Join, speak at or sponsor the IEEE Computer Society chapter at BUET." };
+export const metadata: Metadata = { title: "Contact", description: "Contact the IEEE Computer Society chapter at BUET." };
 
 export default function Contact() {
   return (
     <>
-      <section className="intro tone-sky">
-        <h1 className="display display--xl">Talk to us</h1>
-        <p className="lead intro__lead">Pick a reason below, or write to <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+      <PageHeader title="Contact">For membership, speaking, sponsorship and general enquiries.</PageHeader>
+      <section className="section">
+        <div className="wrap split split--reverse">
+          <div><h2>Send a message</h2><ContactForm /></div>
+          <dl className="facts">
+            <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+            <div><dt>Facebook</dt><dd><a href={site.facebook}>IEEE Computer Society BUET Student Branch Chapter</a></dd></div>
+            <div><dt>Events</dt><dd>Usually in the IAC Seminar Room, ground floor, ECE Building</dd></div>
+            <div><dt>Address</dt><dd>{site.address.join(", ")}</dd></div>
+          </dl>
+        </div>
       </section>
-      <ContactPanels />
     </>
   );
 }

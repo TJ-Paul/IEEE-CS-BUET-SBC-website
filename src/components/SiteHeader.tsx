@@ -3,76 +3,56 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { asset } from "@/content/asset";
 import { site } from "@/content/site";
-import { Arrow } from "./Arrow";
-import { Weave } from "./Weave";
-
-function Mark() {
-  return <span className="mark"><span>IEEE CS</span><span>BUET</span></span>;
-}
 
 export function SiteHeader() {
   const path = usePathname();
-  const fill = useRef<HTMLSpanElement>(null);
-  const menu = useRef<HTMLDialogElement>(null);
+  const [open, setOpen] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null);
 
+  useEffect(() => setOpen(false), [path]);
   useEffect(() => {
-    let frame = 0;
-    const paint = () => {
-      frame = 0;
-      const max = document.documentElement.scrollHeight - innerHeight;
-      const p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
-      if (fill.current) fill.current.style.transform = `translateX(${(p - 1) * 100}%)`;
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      toggle.current?.focus();
     };
-    const queue = () => { frame ||= requestAnimationFrame(paint); };
-    paint();
-    addEventListener("scroll", queue, { passive: true });
-    const size = new ResizeObserver(queue);
-    size.observe(document.body);
-    return () => { removeEventListener("scroll", queue); size.disconnect(); cancelAnimationFrame(frame); };
-  }, []);
-
-  useEffect(() => { menu.current?.close(); }, [path]);
-
-  const close = () => menu.current?.close();
-  const current = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
+    addEventListener("keydown", onKey);
+    return () => removeEventListener("keydown", onKey);
+  }, [open]);
 
   return (
-    <>
-      <header className="bar">
-        <span className="bar__fill" ref={fill} />
-        <Link href="/" className="bar__home" aria-label="IEEE CS BUET, home"><Mark /></Link>
-        <Link href="/contact#join" className="bar__join">Join the chapter</Link>
-        <a href="https://www.ieee.org/" className="bar__ieee"><Image {...site.ieeeLogo} src={asset(site.ieeeLogo.src)} alt="IEEE" unoptimized loading="eager" /></a>
-        <button type="button" className="bar__toggle" aria-label="Open menu" aria-haspopup="dialog" onClick={() => menu.current?.showModal()}>
-          <svg viewBox="0 0 40 26" aria-hidden="true"><path fill="currentColor" d="M0 1 39 0 40 9 1 10ZM1 17 40 16 39 25 0 26Z" /></svg>
+    <header className="header">
+      <nav className="meta" aria-label="IEEE sites">
+        <ul className="wrap">
+          {site.ieeeSites.map((s) => <li key={s.href}><a href={s.href}>{s.label}</a></li>)}
+        </ul>
+      </nav>
+      <div className="wrap masthead">
+        <Link href="/" className="identity" aria-label={`${site.name}, home`}>
+          <span>IEEE Computer Society</span>
+          <span>BUET Student Branch Chapter</span>
+        </Link>
+        <button ref={toggle} type="button" className="masthead__toggle" aria-expanded={open} aria-controls="site-nav" onClick={() => setOpen(!open)}>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d={open ? "M4 4 16 16M16 4 4 16" : "M2 5H18M2 10H18M2 15H18"} stroke="currentColor" strokeWidth="2" /></svg>
+          {open ? "Close" : "Menu"}
         </button>
-      </header>
-      <dialog className="menu" ref={menu} aria-label="Menu">
-        <div className="menu__lines"><Weave lines={34} seed={3} width={1200} height={900} vertical thin="#6dcff6" /></div>
-        <div className="bar bar--menu">
-          <Link href="/" className="bar__home" aria-label="IEEE CS BUET, home" onClick={close}><Mark /></Link>
-          <button type="button" className="bar__toggle" aria-label="Close menu" onClick={close}>
-            <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M6 0 16 10 27 1 32 7 22 17 31 27 25 32 15 22 5 31 0 25 10 15 1 6Z" /></svg>
-          </button>
-        </div>
-        <nav aria-label="Main">
-          <ul className="menu__links">
+        <nav id="site-nav" className="nav" data-open={open || undefined} aria-label="Main">
+          <ul>
             {site.nav.map((n) => (
               <li key={n.href}>
-                <Link href={n.href} onClick={close} aria-current={current(n.href) ? "page" : undefined}><Arrow />{n.label}</Link>
+                <Link href={n.href} onClick={() => setOpen(false)} aria-current={path.startsWith(n.href) ? "page" : undefined}>{n.label}</Link>
               </li>
             ))}
           </ul>
         </nav>
-        <ul className="menu__social">
-          <li><Link href="/contact#join" onClick={close}>Join the chapter</Link></li>
-          {site.social.map((s) => <li key={s.href}><a href={s.href}>{s.label}</a></li>)}
-          <li><a href={`mailto:${site.email}`}>Email</a></li>
-        </ul>
-      </dialog>
-    </>
+        <a href="https://www.ieee.org/" className="masthead__ieee">
+          <Image {...site.ieeeLogo} src={asset(site.ieeeLogo.src)} alt="IEEE" unoptimized loading="eager" />
+        </a>
+      </div>
+    </header>
   );
 }

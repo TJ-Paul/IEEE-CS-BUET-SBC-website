@@ -5,3 +5,8 @@ out
 *.tsbuildinfo
 next-env.d.ts
 .DS_Store
+
+# Kept on this computer only
+/docs/
+/versions/
+/.claude/

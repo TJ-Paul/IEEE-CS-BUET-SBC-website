@@ -1,59 +1,67 @@
 import type { Metadata } from "next";
-import { ContactBands } from "@/components/ContactBands";
-import { Crowd } from "@/components/Crowd";
-import { Poster } from "@/components/Poster";
-import { branchAwards } from "@/content/site";
+import { History } from "@/components/History";
+import { Honours } from "@/components/Honours";
+import { PageHeader } from "@/components/PageHeader";
+import { sources } from "@/content/history";
+import { branchAwards, chapterAwards, partners, programmes } from "@/content/site";
 
-export const metadata: Metadata = { title: "About", description: "What the IEEE Computer Society chapter at BUET does, and the student branch it belongs to." };
+export const metadata: Metadata = { title: "About", description: "The IEEE Computer Society chapter at BUET, its activities and its parent student branch." };
 
-const work = [
-  { title: "Talks", poster: "talk", text: "Researchers, engineers and alumni explain what they work on and take questions." },
-  { title: "Workshops", poster: "workshop", text: "Small sessions where you build the thing yourself and leave with it running." },
-  { title: "Contests", poster: "contest", text: "Programming contests and build weekends, for first-timers and regulars." },
-] as const;
+const facts = [
+  ["Society", "IEEE Computer Society"],
+  ["Started", "15 July 2019"],
+  ["Parent branch", "IEEE BUET Student Branch, founded 19 November 1994"],
+  ["Section", "IEEE Bangladesh Section"],
+  ["Usual venue", "IAC Seminar Room, ground floor, ECE Building"],
+  ["University", "Bangladesh University of Engineering and Technology, Dhaka"],
+];
 
 export default function About() {
   return (
     <>
-      <section className="intro intro--about tone-blue">
-        <h1 className="display display--xl">About us</h1>
-        <div className="intro__pair">
-          <p className="lead intro__lead">We are the IEEE Computer Society at BUET: a chapter run by students, for students.</p>
-          <p className="intro__text">The IEEE Computer Society is the part of IEEE devoted to computing. Our chapter brings it to campus, with events you can walk into and people to learn alongside.</p>
+      <PageHeader title="About the chapter" photo={{ src: "/photos/campus-aerial.webp", alt: "Dhaka from the air, with the BUET campus in the foreground", position: "30% 50%" }}>We represent the IEEE Computer Society at BUET and support students who study and work in computing.</PageHeader>
+      <section className="section">
+        <div className="wrap split">
+          <h2>Our purpose</h2>
+          <div className="prose">
+            <p>We help students build technical knowledge beyond the curriculum, meet practising engineers and researchers, and gain experience in leading professional activities.</p>
+            <p>Our work follows the core purpose of IEEE: to foster technological innovation and excellence for the benefit of humanity.</p>
+            <dl className="facts">{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+          </div>
         </div>
-        <Crowd />
       </section>
-
-      <section className="tone-sky section">
-        <h2 className="display">What we do</h2>
-        <ul className="work">
-          {work.map((w) => (
-            <li key={w.title}>
-              <div className="rough"><Poster kind={w.poster} /></div>
-              <h3 className="display display--m">{w.title}</h3>
-              <p>{w.text}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="tone-cyan section branch">
-        <div className="branch__intro">
-          <h2 className="display">Our branch, since 1994</h2>
-          <p className="lead">The chapter is part of IEEE BUET Student Branch, founded on 19 November 1994 as the first student branch in the IEEE Bangladesh Section.</p>
-          <p>These awards were won by the student branch and its members.</p>
+      <section className="section section--tint">
+        <div className="wrap split">
+          <h2>What we organise</h2>
+          <ul className="plain">{programmes.map((p) => <li key={p.title}><h3>{p.title}</h3><p>{p.text}</p></li>)}</ul>
         </div>
-        <ol className="awards">
-          {branchAwards.map((a) => (
-            <li key={a.year + a.title}>
-              <span className="display display--m">{a.year}</span>
-              <div><h3 className="display display--s">{a.title}</h3><p>{a.by}</p></div>
-            </li>
-          ))}
-        </ol>
       </section>
-
-      <ContactBands />
+      <History />
+      <section className="section" id="recognition">
+        <div className="wrap split">
+          <div>
+            <h2>Awards</h2>
+            <p className="lead">Won by the chapter and its members.</p>
+          </div>
+          <Honours awards={chapterAwards} />
+        </div>
+      </section>
+      <section className="section section--tint">
+        <div className="wrap split">
+          <div>
+            <h2>Our parent branch</h2>
+            <p className="lead">Awards of the IEEE BUET Student Branch and its members.</p>
+          </div>
+          <Honours awards={branchAwards} />
+        </div>
+      </section>
+      <section className="section">
+        <div className="wrap split">
+          <h2>Who we have worked with</h2>
+          <ul className="plain">{partners.map((p) => <li key={p.group}><h3>{p.group}</h3><p>{p.names}.</p></li>)}</ul>
+        </div>
+      </section>
+      <section className="wrap sources"><h2>Sources</h2><ul>{sources.map((s) => <li key={s.href}><a href={s.href}>{s.label}</a></li>)}</ul></section>
     </>
   );
 }
