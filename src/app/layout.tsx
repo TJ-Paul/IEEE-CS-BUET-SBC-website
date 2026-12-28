@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Open_Sans, STIX_Two_Text } from "next/font/google";
 import { Arrivals } from "@/components/Arrivals";
 import { Glide } from "@/components/Glide";
+import { PhoneMotion } from "@/components/PhoneMotion";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { isDemo } from "@/content/asset";
@@ -29,6 +30,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteFooter />
         <Arrivals />
         <Glide />
+        <PhoneMotion />
       </body>
     </html>
   );

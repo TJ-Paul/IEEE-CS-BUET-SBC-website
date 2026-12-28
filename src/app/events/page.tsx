@@ -1,42 +1,41 @@
 import type { Metadata } from "next";
-import { EventCards } from "@/components/EventCards";
+import { EventBrowser } from "@/components/EventBrowser";
 import { EventTable } from "@/components/EventTable";
-import { JumpNav } from "@/components/JumpNav";
+import { Onward } from "@/components/Onward";
 import { PageHeader } from "@/components/PageHeader";
+import { PhotoWall } from "@/components/PhotoWall";
 import { past, upcoming } from "@/content/events";
-import { eventPhotos } from "@/content/photos";
+import { eventPhotos, photoSrc } from "@/content/photos";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = { title: "Events", description: "Every talk, workshop and competition of the IEEE Computer Society chapter at BUET since 2019." };
 
-const years = [...new Set(past.map((e) => e.date.slice(0, 4)))];
+// The twelve latest events with photographs: three for each column of the wall
+const wall = past.filter((e) => eventPhotos[e.slug]).slice(0, 12)
+  .map((e) => ({ href: `/events/${e.slug}`, title: e.title, src: photoSrc(e.slug, eventPhotos[e.slug][0].id, true) }));
 
 export default function Events() {
   return (
     <>
-      <PageHeader title="Events" photo={{ src: "/photos/events/future-of-ai-in-healthcare/03.webp", alt: "A full audience under the chapter banner", position: "50% 60%" }}>Talks, workshops, contests and career sessions since 2019.</PageHeader>
-      <section className="section">
-        <div className="wrap">
-          <div className="section__head"><h2>Upcoming</h2></div>
-          {upcoming.length > 0
-            ? <EventTable events={upcoming} />
-            : <p className="lead">Nothing is scheduled at the moment. New events are announced on <a href={site.facebook}>our Facebook page</a>.</p>}
-        </div>
-      </section>
-      <JumpNav label="Past events by year" items={years.map((y) => ({ id: `y${y}`, label: y }))} />
-      {years.map((y) => {
-        const held = past.filter((e) => e.date.startsWith(y));
-        const pictured = held.filter((e) => eventPhotos[e.slug]), others = held.filter((e) => !eventPhotos[e.slug]);
-        return (
-        <section className="section section--slim" id={`y${y}`} key={y}>
+      <PageHeader
+        title="Events"
+        picture={<PhotoWall photos={wall} />}
+        actions={upcoming.length > 0
+          ? <a className="btn btn--white" href="#upcoming">See what is next</a>
+          : <a className="btn btn--white" href={site.facebook}>Follow us for the next one</a>}
+      >
+        {past.length} talks, workshops, contests and career sessions since 2019.{upcoming.length === 0 && " New dates are announced on our Facebook page."}
+      </PageHeader>
+      {upcoming.length > 0 && (
+        <section className="section section--slim" id="upcoming">
           <div className="wrap">
-            <div className="section__head"><h2>{y}</h2></div>
-            {pictured.length > 0 && <EventCards events={pictured} />}
-            {others.length > 0 && <EventTable events={others} />}
+            <div className="section__head"><h2>Upcoming</h2></div>
+            <EventTable events={upcoming} />
           </div>
         </section>
-        );
-      })}
+      )}
+      <EventBrowser events={past} />
+      <Onward href="/membership" title="Join the chapter" photo="/photos/events/club-fair-2026/02.webp">Members plan and run these events. See how to become one.</Onward>
     </>
   );
 }

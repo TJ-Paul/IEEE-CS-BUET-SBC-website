@@ -5,8 +5,10 @@ import { Activities } from "@/components/Activities";
 import { EventCards } from "@/components/EventCards";
 import { EventPanels } from "@/components/EventPanels";
 import { History } from "@/components/History";
+import { HistorySwipe } from "@/components/HistorySwipe";
 import { Honours } from "@/components/Honours";
 import { LitBuilding } from "@/components/LitBuilding";
+import { Ticker } from "@/components/Ticker";
 import { asset } from "@/content/asset";
 import { events, formatDate, hasPage, past, upcoming } from "@/content/events";
 import { eventPhotos, photoSrc } from "@/content/photos";
@@ -22,11 +24,12 @@ const panels = featured.map(([slug, id, focus]) => {
 });
 
 export default function Home() {
-  // The next event if one is dated ahead, otherwise the last one held
-  const lead = upcoming[0] ?? events.find(hasPage)!;
+  // Events dated ahead if there are any, otherwise the last four held
+  const news = (upcoming.length ? upcoming : past).filter(hasPage).slice(0, 4);
   return (
     <>
       <section className="hero">
+        <div className="hero__stage">
         <div className="wrap hero__text">
           <h1>IEEE Computer Society at BUET</h1>
           <p className="lead">The student chapter for computing at Bangladesh University of Engineering and Technology.</p>
@@ -36,14 +39,9 @@ export default function Home() {
           </div>
         </div>
         <LitBuilding />
-      </section>
-      <aside className="next" aria-labelledby="next-title">
-        <div className="wrap">
-          <h2 id="next-title">{upcoming.length ? "Next event" : "Latest event"}</h2>
-          <p className="next__title"><Link href={`/events/${lead.slug}`}>{lead.title}</Link></p>
-          <p>{formatDate(lead)}</p>
         </div>
-      </aside>
+      </section>
+      <Ticker label={upcoming.length ? "Coming up" : "Latest events"} items={news.map((e) => ({ href: `/events/${e.slug}`, title: e.title, when: formatDate(e) }))} />
 
       <section className="section intro">
         <div className="wrap">
@@ -61,10 +59,12 @@ export default function Home() {
         <div className="wrap">
           <div className="section__head"><h2>Recent events</h2><Link href="/events">View all events</Link></div>
           <EventCards lead events={past.filter((e) => eventPhotos[e.slug]).slice(0, 4)} />
+          <Link className="btn btn--blue all-events" href="/events">View all events</Link>
         </div>
       </section>
 
       <History />
+      <HistorySwipe />
 
       <section className="section">
         <div className="wrap">
@@ -81,7 +81,7 @@ export default function Home() {
       </section>
 
       <section className="closing">
-        <div className="closing__photo"><Image src={asset("/photos/campus-aerial.webp")} alt="Dhaka from the air, with the BUET campus in the foreground" fill sizes="100vw" /></div>
+        <div className="closing__photo"><Image src={asset("/photos/campus-aerial.webp")} alt="Dhaka from the air, with the BUET campus in the foreground" fill sizes="(max-width: 900px) 240vw, 100vw" /></div>
         <div className="wrap">
           <div className="closing__panel">
             <h2>Join the chapter</h2>

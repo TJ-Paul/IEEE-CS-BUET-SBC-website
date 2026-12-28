@@ -1,12 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { PlayIcon } from "@/components/PlayIcon";
 import { asset } from "@/content/asset";
 import { FRONT, PHOTO, lit, stairs, windows } from "@/content/lights";
 
 const WORDS = ["IEEE", "CS", "BUET"];
 const HOLD = 4200;
 const pct = (n: number, of: number) => `${(n / of) * 100}%`;
+const centres = windows.map((w) => [(w[0][0] + w[2][0]) / 2, (w[0][1] + w[2][1]) / 2]);
 const front = { left: pct(FRONT.x, PHOTO.w), top: pct(FRONT.y, PHOTO.h), width: pct(FRONT.w, PHOTO.w), height: pct(FRONT.h, PHOTO.h) };
 
 /** The ECE Building at dusk. Its windows light up to spell the chapter's initials, and answer the pointer. */
@@ -18,19 +20,24 @@ export function LitBuilding() {
 
   useEffect(() => {
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const phone = matchMedia("(max-width: 900px)");
     const el = glass.current!;
     const ctx = el.getContext("2d")!, halo = glow.current!.getContext("2d")!;
     const level = windows.map(() => 0), goal = windows.map(() => 0), from = windows.map(() => 0);
+    // Where the front was tapped: a ring of light runs out from each point
+    let rings: { x: number; y: number; at: number; soft?: boolean }[] = [];
     let word = -1, next = 0, frame = 0, visible = true, last = 0;
 
     const spell = (now: number) => {
       word = (word + 1) % WORDS.length;
       lit(WORDS[word]).forEach((on, i) => {
-        goal[i] = on ? 0.86 + Math.random() * 0.14 : Math.random() < 0.07 ? 0.16 : 0;
+        goal[i] = on ? 0.94 + Math.random() * 0.06 : Math.random() < 0.07 ? 0.1 : 0;
         // Lights come on in no particular order, the way a building fills up
         from[i] = now + Math.random() * 1100 + (on ? 350 : 0);
       });
       next = now + HOLD;
+      // On a phone a faint wave runs out from the middle and leaves the new word behind it
+      if (phone.matches) rings.push({ x: FRONT.w / 2, y: FRONT.h / 2, at: now, soft: true });
     };
     const draw = () => {
       ctx.clearRect(0, 0, FRONT.w, FRONT.h);
@@ -54,6 +61,13 @@ export function LitBuilding() {
         level[i] += (goal[i] - level[i]) * (1 - Math.exp(-dt / 110));
         moving = true;
       }
+      if (rings.length) {
+        rings = rings.filter((r) => now - r.at < 1300);
+        rings.forEach((r) => centres.forEach(([x, y], i) => {
+          if (Math.abs(Math.hypot(x - r.x, y - r.y) - (now - r.at) * 0.62) < 24) { level[i] = Math.max(level[i], r.soft ? 0.2 : 0.34); from[i] = now + 90; }
+        }));
+        moving = true;
+      }
       if (moving) draw();
       frame = requestAnimationFrame(tick);
     };
@@ -68,17 +82,22 @@ export function LitBuilding() {
     const seen = new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); });
     seen.observe(el);
 
-    const touch = (e: PointerEvent) => {
+    const point = (e: PointerEvent) => {
       const box = el.getBoundingClientRect();
-      const x = ((e.clientX - box.left) / box.width) * FRONT.w, y = ((e.clientY - box.top) / box.height) * FRONT.h;
-      windows.forEach((w, i) => {
-        const near = Math.hypot((w[0][0] + w[2][0]) / 2 - x, (w[0][1] + w[2][1]) / 2 - y);
-        if (near < 46) { level[i] = Math.max(level[i], 1 - near / 70); from[i] = performance.now() + 260; }
+      return { x: ((e.clientX - box.left) / box.width) * FRONT.w, y: ((e.clientY - box.top) / box.height) * FRONT.h };
+    };
+    const tap = (e: PointerEvent) => { rings.push({ ...point(e), at: performance.now() }); };
+    const touch = (e: PointerEvent) => {
+      const { x, y } = point(e);
+      centres.forEach(([cx, cy], i) => {
+        const near = Math.hypot(cx - x, cy - y);
+        if (near < 46) { level[i] = Math.max(level[i], (1 - near / 70) * (e.pointerType === "mouse" ? 1 : 0.4)); from[i] = performance.now() + 260; }
       });
       draw();
     };
     el.addEventListener("pointermove", touch);
-    return () => { visible = false; cancelAnimationFrame(frame); seen.disconnect(); el.removeEventListener("pointermove", touch); };
+    el.addEventListener("pointerdown", tap);
+    return () => { visible = false; cancelAnimationFrame(frame); seen.disconnect(); el.removeEventListener("pointermove", touch); el.removeEventListener("pointerdown", tap); };
   }, []);
 
   return (
@@ -87,16 +106,13 @@ export function LitBuilding() {
         {/* A cut-out with transparency at one size, so next/image would add nothing */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={asset("/photos/ece-dusk.webp")} width={PHOTO.w} height={PHOTO.h} fetchPriority="high" alt="The ECE Building at BUET at dusk, its windows lighting up to spell IEEE, CS and BUET" />
-        {/* The same picture already blurred. Fading to it costs far less than blurring the live scene on every frame. */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="scene__soft" src={asset("/photos/ece-dusk-soft.webp")} width={PHOTO.w} height={PHOTO.h} alt="" />
         <svg className="scene__stairs" viewBox={`0 0 ${PHOTO.w} ${PHOTO.h}`} aria-hidden="true">{stairs.map((p) => <polygon key={p} points={p} />)}</svg>
         <canvas ref={glow} className="scene__glow" width={185} height={150} style={front} aria-hidden="true" />
         <canvas ref={glass} className="scene__glass" width={FRONT.w} height={FRONT.h} style={front} aria-hidden="true" />
       </div>
       <button className="scene__pause" type="button" onClick={() => { paused.current = !paused.current; setPaused(paused.current); }}>
-        <svg viewBox="0 0 16 16" aria-hidden="true">{isPaused ? <path d="M4 2l9 6-9 6z" /> : <path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z" />}</svg>
-        {isPaused ? "Play lights" : "Pause lights"}
+        <PlayIcon paused={isPaused} />
+        <span key={String(isPaused)} className="fresh">{isPaused ? "Play lights" : "Pause lights"}</span>
       </button>
     </div>
   );

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { JumpNav } from "@/components/JumpNav";
+import { Onward } from "@/components/Onward";
 import { PageHeader } from "@/components/PageHeader";
 import { Person } from "@/components/Person";
 import { committees, members, officers, pastLeaders, term } from "@/content/team";
@@ -57,6 +58,7 @@ export default function Team() {
           <p className="table__note">Dr. M. Sohel Rahman, Professor of CSE at BUET, was named as chapter advisor on committees from 2019–20 to 2024.</p>
         </div>
       </section>
+      <Onward href="/membership" title="Join the chapter" photo="/photos/events/club-fair-2026/02.webp">See who can apply and how recruitment works.</Onward>
     </>
   );
 }

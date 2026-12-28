@@ -23,7 +23,7 @@ export function JumpNav({ label, items, phoneOnly }: { label: string; items: { i
   // Keep the marked link in view within the row
   useEffect(() => {
     const row = list.current!, link = row.querySelector<HTMLElement>("[aria-current]");
-    if (link) row.scrollTo({ left: link.offsetLeft - (row.clientWidth - link.offsetWidth) / 2, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+    row.scrollTo({ left: link ? link.offsetLeft - (row.clientWidth - link.offsetWidth) / 2 : 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
   }, [now]);
 
   return (

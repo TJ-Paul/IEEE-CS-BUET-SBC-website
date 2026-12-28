@@ -3,7 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { ContactLink } from "@/components/ContactLink";
 import { asset } from "@/content/asset";
 import { site } from "@/content/site";
 
@@ -14,6 +15,14 @@ export function SiteHeader() {
   const bar = useRef<HTMLElement>(null);
 
   useEffect(() => setOpen(false), [path]);
+  // A new page starts with the bar in place, so it does not drop in late
+  useLayoutEffect(() => {
+    const el = bar.current!;
+    el.style.transition = "none";
+    el.removeAttribute("data-away");
+    el.getBoundingClientRect();
+    el.style.transition = "";
+  }, [path]);
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
@@ -69,8 +78,8 @@ export function SiteHeader() {
           <span>BUET Student Branch Chapter</span>
         </Link>
         <button ref={toggle} type="button" className="masthead__toggle" aria-expanded={open} aria-controls="site-nav" onClick={() => setOpen(!open)}>
-          <svg viewBox="0 0 20 20" aria-hidden="true"><path d={open ? "M4 4 16 16M16 4 4 16" : "M2 5H18M2 10H18M2 15H18"} stroke="currentColor" strokeWidth="2" /></svg>
-          <span>{open ? "Close" : "Menu"}</span>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5H18" /><path d="M2 10H18" /><path d="M2 15H18" /></svg>
+          <span key={String(open)} className="fresh">{open ? "Close" : "Menu"}</span>
         </button>
         <nav id="site-nav" className="nav" data-open={open || undefined} aria-label="Main" data-lenis-prevent={open || undefined}>
           <ul>
@@ -82,8 +91,8 @@ export function SiteHeader() {
           </ul>
           <div className="nav__more">
             <Link className="btn btn--blue" href="/membership" onClick={() => setOpen(false)}>Become a member</Link>
-            <a href={`mailto:${site.email}`}>Email us</a>
-            <a href={site.facebook}>Facebook</a>
+            <ContactLink to="email">Email us</ContactLink>
+            <ContactLink to="facebook">Facebook</ContactLink>
           </div>
         </nav>
         <div className="masthead__marks">

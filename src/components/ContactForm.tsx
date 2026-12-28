@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, type ChangeEvent, type FocusEvent, type FormEvent } from "react";
 import { site } from "@/content/site";
 
+type Field = HTMLInputElement | HTMLTextAreaElement;
 const messages: Record<string, string> = {
   name: "Enter your name.",
   email: "Enter an email address in the form name@example.com.",
@@ -27,7 +28,10 @@ export function ContactForm() {
     location.href = `mailto:${site.email}?subject=${encodeURIComponent(String(d.get("subject")))}&body=${encodeURIComponent(body)}`;
     setReady(true);
   };
-  const aria = (name: string) => ({ id: name, name, required: true, "aria-invalid": !!errors[name], "aria-describedby": errors[name] ? `${name}-error` : undefined });
+  const check = (el: Field) => setErrors((was) => ({ ...was, [el.name]: el.validity.valid ? "" : messages[el.name] }));
+  const aria = (name: string) => ({ id: name, name, required: true, "aria-invalid": !!errors[name], "aria-describedby": errors[name] ? `${name}-error` : undefined,
+    onBlur: (e: FocusEvent<Field>) => { if (e.target.value) check(e.target); },
+    onChange: (e: ChangeEvent<Field>) => { if (errors[name]) check(e.target); } });
   const error = (name: string) => errors[name] && <p className="field__error" id={`${name}-error`}>{errors[name]}</p>;
 
   return (

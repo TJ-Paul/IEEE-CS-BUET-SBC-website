@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
+import { EventPager } from "@/components/EventPager";
 import { Gallery } from "@/components/Gallery";
 import { PageHeader } from "@/components/PageHeader";
 import { events, formatDate, hasPage, upcoming } from "@/content/events";
 import { eventPhotos, photoSrc } from "@/content/photos";
 
 type Props = { params: Promise<{ slug: string }> };
+
+const kindName = { Talk: "Talk", Workshop: "Workshop", Competition: "Competition", Careers: "Career session", Community: "Community event" };
 
 const find = (slug: string) => events.find((e) => e.slug === slug && hasPage(e));
 
@@ -21,13 +23,14 @@ export default async function EventPage({ params }: Props) {
   const event = find((await params).slug);
   if (!event) notFound();
   const photos = eventPhotos[event.slug];
-  const facts = [["Type", event.type], ["Date", formatDate(event)], ["Time", event.time], ["Venue", event.venue], ["With", event.partners]].filter(([, v]) => v);
+  const words = event.details || event.speakers || event.results || event.links || upcoming.includes(event);
+  const facts = [["Time", event.time], ["Venue", event.venue], ["With", event.partners]].filter(([, v]) => v);
   return (
     <>
-      <PageHeader title={event.title} photo={photos && { src: photoSrc(event.slug, photos[0].id), alt: photos[0].alt }}>{event.summary}</PageHeader>
-      <section className="section">
-        <div className="wrap split split--reverse">
-          <div className="prose">
+      <PageHeader event={event.slug} title={event.title} parent={{ href: "/events", label: "All events" }} facts={`${kindName[event.type]}, ${formatDate(event)}`} photo={photos && { src: photoSrc(event.slug, photos[0].id), alt: photos[0].alt }}>{event.summary}</PageHeader>
+      {(words || facts.length > 0) && <section className="section">
+        <div className={words ? "wrap split split--reverse event" : "wrap"}>
+          {words && <div className="prose">
             {event.details && <><h2>About this event</h2>{event.details.map((d) => <p key={d}>{d}</p>)}</>}
             {event.speakers && <><h2>{event.speakers.length > 1 ? "Speakers" : "Speaker"}</h2><ul className="speakers">{event.speakers.map((s) => <li key={s}>{s}</li>)}</ul></>}
             {event.results?.map((r) => (
@@ -40,11 +43,10 @@ export default async function EventPage({ params }: Props) {
             {upcoming.includes(event) && (event.registerUrl
               ? <p><a className="btn btn--blue" href={event.registerUrl}>Register for this event</a></p>
               : <p>Registration has not opened yet.</p>)}
-            <p><Link className="more" href="/events">View all events</Link></p>
-          </div>
-          <dl className="facts">{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+          </div>}
+          {facts.length > 0 && <dl className="facts">{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
         </div>
-      </section>
+      </section>}
       {photos && (
         <section className="section section--tint">
           <div className="wrap">
@@ -53,6 +55,7 @@ export default async function EventPage({ params }: Props) {
           </div>
         </section>
       )}
+      <EventPager event={event} />
     </>
   );
 }

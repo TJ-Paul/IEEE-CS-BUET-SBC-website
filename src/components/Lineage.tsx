@@ -18,8 +18,8 @@ export function Lineage() {
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{lines}</svg>
       <svg className="lineage__lit" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{lines}</svg>
       <ol>
-        {places.map((p) => (
-          <li key={p.name} data-here={p.here} style={{ "--x": `${p.x}%`, "--y": `${p.y}%`, "--w": `${p.w}%` } as CSSProperties}>
+        {places.map((p, i) => (
+          <li key={p.name} data-here={p.here} style={{ "--x": `${p.x}%`, "--y": `${p.y}%`, "--w": `${p.w}%`, "--i": i } as CSSProperties}>
             <h3>{p.name}</h3><p>{p.note}</p>
             {p.here && <p>We usually meet in the IAC Seminar Room, on the ground floor of the ECE Building at BUET, Dhaka.</p>}
           </li>

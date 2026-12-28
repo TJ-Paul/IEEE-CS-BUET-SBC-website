@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ContactLink } from "@/components/ContactLink";
 import { asset } from "@/content/asset";
 import { photoCredits } from "@/content/history";
 import { site } from "@/content/site";
@@ -15,8 +16,8 @@ export function SiteFooter() {
         </div>
         <nav aria-label="Footer"><ul>{site.nav.map((n) => <li key={n.href}><Link href={n.href}>{n.label}</Link></li>)}</ul></nav>
         <ul>
-          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
-          <li><a href={site.facebook}>Facebook</a></li>
+          <li><ContactLink to="email">{site.email}</ContactLink></li>
+          <li><ContactLink to="facebook">Facebook</ContactLink></li>
         </ul>
       </div>
       <div className="wrap footer__legal">
