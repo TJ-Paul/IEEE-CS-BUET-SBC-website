@@ -40,7 +40,7 @@ export default async function EventPage({ params }: Props) {
             {upcoming.includes(event) && (event.registerUrl
               ? <p><a className="btn btn--blue" href={event.registerUrl}>Register for this event</a></p>
               : <p>Registration has not opened yet.</p>)}
-            <p><Link href="/events">View all events</Link></p>
+            <p><Link className="more" href="/events">View all events</Link></p>
           </div>
           <dl className="facts">{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
         </div>

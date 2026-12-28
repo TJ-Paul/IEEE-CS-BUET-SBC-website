@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { EventCards } from "@/components/EventCards";
 import { EventTable } from "@/components/EventTable";
+import { JumpNav } from "@/components/JumpNav";
 import { PageHeader } from "@/components/PageHeader";
 import { past, upcoming } from "@/content/events";
 import { eventPhotos } from "@/content/photos";
@@ -22,7 +23,7 @@ export default function Events() {
             : <p className="lead">Nothing is scheduled at the moment. New events are announced on <a href={site.facebook}>our Facebook page</a>.</p>}
         </div>
       </section>
-      <nav className="years" aria-label="Past events by year"><ul className="wrap">{years.map((y) => <li key={y}><a href={`#y${y}`}>{y}</a></li>)}</ul></nav>
+      <JumpNav label="Past events by year" items={years.map((y) => ({ id: `y${y}`, label: y }))} />
       {years.map((y) => {
         const held = past.filter((e) => e.date.startsWith(y));
         const pictured = held.filter((e) => eventPhotos[e.slug]), others = held.filter((e) => !eventPhotos[e.slug]);

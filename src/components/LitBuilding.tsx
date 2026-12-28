@@ -18,7 +18,8 @@ export function LitBuilding() {
 
   useEffect(() => {
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const ctx = glass.current!.getContext("2d")!, halo = glow.current!.getContext("2d")!;
+    const el = glass.current!;
+    const ctx = el.getContext("2d")!, halo = glow.current!.getContext("2d")!;
     const level = windows.map(() => 0), goal = windows.map(() => 0), from = windows.map(() => 0);
     let word = -1, next = 0, frame = 0, visible = true, last = 0;
 
@@ -41,7 +42,7 @@ export function LitBuilding() {
         ctx.fill();
       });
       halo.clearRect(0, 0, 185, 150);
-      halo.drawImage(glass.current!, 0, 0, 185, 150);
+      halo.drawImage(el, 0, 0, 185, 150);
     };
     const tick = (now: number) => {
       const dt = Math.min(now - last, 50);
@@ -65,9 +66,8 @@ export function LitBuilding() {
     next = performance.now() + 900;
     const run = () => { cancelAnimationFrame(frame); if (visible) frame = requestAnimationFrame(tick); };
     const seen = new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); });
-    seen.observe(glass.current!);
+    seen.observe(el);
 
-    const el = glass.current!;
     const touch = (e: PointerEvent) => {
       const box = el.getBoundingClientRect();
       const x = ((e.clientX - box.left) / box.width) * FRONT.w, y = ((e.clientY - box.top) / box.height) * FRONT.h;
@@ -78,7 +78,7 @@ export function LitBuilding() {
       draw();
     };
     el.addEventListener("pointermove", touch);
-    return () => { cancelAnimationFrame(frame); seen.disconnect(); el.removeEventListener("pointermove", touch); };
+    return () => { visible = false; cancelAnimationFrame(frame); seen.disconnect(); el.removeEventListener("pointermove", touch); };
   }, []);
 
   return (

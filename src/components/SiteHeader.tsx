@@ -19,10 +19,23 @@ export function SiteHeader() {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
       setOpen(false);
-      toggle.current?.focus();
+      toggle.current?.focus({ preventScroll: true });
     };
+    // The open menu fills the screen below the bar, so the page behind it is held still and out of reach
+    const el = bar.current!, wide = matchMedia("(min-width: 1101px)"), close = () => setOpen(false);
+    const behind = document.querySelectorAll<HTMLElement>("#main, .footer");
+    el.removeAttribute("data-away");
+    el.style.setProperty("--menu-top", `${Math.max(el.offsetHeight - scrollY, el.querySelector<HTMLElement>(".masthead")!.offsetHeight)}px`);
+    behind.forEach((b) => { b.inert = true; });
+    document.documentElement.dataset.held = "";
     addEventListener("keydown", onKey);
-    return () => removeEventListener("keydown", onKey);
+    wide.addEventListener("change", close);
+    return () => {
+      behind.forEach((b) => { b.inert = false; });
+      delete document.documentElement.dataset.held;
+      removeEventListener("keydown", onKey);
+      wide.removeEventListener("change", close);
+    };
   }, [open]);
 
   // The menu leaves while reading down and comes back on the way up
@@ -31,7 +44,10 @@ export function SiteHeader() {
     const onScroll = () => {
       const y = scrollY, el = bar.current!;
       if (Math.abs(y - last) < 6) return;
-      el.toggleAttribute("data-away", y > last && y > 300 && !open && !el.contains(document.activeElement));
+      const away = y > last && y > 300 && !open && !el.contains(document.activeElement);
+      el.toggleAttribute("data-away", away);
+      // Other bars that stay at the top sit under this one while it shows
+      document.documentElement.style.setProperty("--bar", away ? "0px" : `${el.querySelector<HTMLElement>(".masthead")!.offsetHeight}px`);
       el.toggleAttribute("data-over", y > 60);
       last = y;
     };
@@ -42,6 +58,7 @@ export function SiteHeader() {
   return (
     <header ref={bar} className="header" onFocus={() => bar.current!.removeAttribute("data-away")}>
       <nav className="meta" aria-label="IEEE sites">
+        <a href="https://www.ieee.org/" className="meta__logo"><Image {...site.ieeeLogo} src={asset(site.ieeeLogo.src)} alt="IEEE" unoptimized loading="eager" /></a>
         <ul className="wrap">
           {site.ieeeSites.map((s) => <li key={s.href}><a href={s.href}>{s.label}</a></li>)}
         </ul>
@@ -53,9 +70,9 @@ export function SiteHeader() {
         </Link>
         <button ref={toggle} type="button" className="masthead__toggle" aria-expanded={open} aria-controls="site-nav" onClick={() => setOpen(!open)}>
           <svg viewBox="0 0 20 20" aria-hidden="true"><path d={open ? "M4 4 16 16M16 4 4 16" : "M2 5H18M2 10H18M2 15H18"} stroke="currentColor" strokeWidth="2" /></svg>
-          {open ? "Close" : "Menu"}
+          <span>{open ? "Close" : "Menu"}</span>
         </button>
-        <nav id="site-nav" className="nav" data-open={open || undefined} aria-label="Main">
+        <nav id="site-nav" className="nav" data-open={open || undefined} aria-label="Main" data-lenis-prevent={open || undefined}>
           <ul>
             {site.nav.map((n) => (
               <li key={n.href}>
@@ -63,6 +80,11 @@ export function SiteHeader() {
               </li>
             ))}
           </ul>
+          <div className="nav__more">
+            <Link className="btn btn--blue" href="/membership" onClick={() => setOpen(false)}>Become a member</Link>
+            <a href={`mailto:${site.email}`}>Email us</a>
+            <a href={site.facebook}>Facebook</a>
+          </div>
         </nav>
         <div className="masthead__marks">
           <a href="https://www.buet.ac.bd/"><Image src={asset("/brand/buet.svg")} width={52} height={52} alt="BUET" unoptimized loading="eager" /></a>

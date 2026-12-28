@@ -73,7 +73,7 @@ export default function Home() {
             <div>
               <h2>Best CS Student Branch Chapter, 2022</h2>
               <p className="lead">Awarded to us by the IEEE Computer Society Bangladesh Chapter. Our members have won scholarships and contests of their own.</p>
-              <p><Link href="/about#recognition">View all awards</Link></p>
+              <p><Link className="more" href="/about#recognition">View all awards</Link></p>
             </div>
           </div>
           <Honours row awards={chapterAwards.filter((a) => !a.title.startsWith("Best CS")).slice(0, 4)} />
