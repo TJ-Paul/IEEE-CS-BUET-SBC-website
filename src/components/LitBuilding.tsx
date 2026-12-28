@@ -87,6 +87,9 @@ export function LitBuilding() {
         {/* A cut-out with transparency at one size, so next/image would add nothing */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={asset("/photos/ece-dusk.webp")} width={PHOTO.w} height={PHOTO.h} fetchPriority="high" alt="The ECE Building at BUET at dusk, its windows lighting up to spell IEEE, CS and BUET" />
+        {/* The same picture already blurred. Fading to it costs far less than blurring the live scene on every frame. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="scene__soft" src={asset("/photos/ece-dusk-soft.webp")} width={PHOTO.w} height={PHOTO.h} alt="" />
         <svg className="scene__stairs" viewBox={`0 0 ${PHOTO.w} ${PHOTO.h}`} aria-hidden="true">{stairs.map((p) => <polygon key={p} points={p} />)}</svg>
         <canvas ref={glow} className="scene__glow" width={185} height={150} style={front} aria-hidden="true" />
         <canvas ref={glass} className="scene__glass" width={FRONT.w} height={FRONT.h} style={front} aria-hidden="true" />

@@ -2,15 +2,24 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { Activities } from "@/components/Activities";
-import { EventTable } from "@/components/EventTable";
+import { EventCards } from "@/components/EventCards";
+import { EventPanels } from "@/components/EventPanels";
 import { History } from "@/components/History";
 import { Honours } from "@/components/Honours";
 import { LitBuilding } from "@/components/LitBuilding";
 import { asset } from "@/content/asset";
-import { events, formatDate, hasPage, upcoming } from "@/content/events";
+import { events, formatDate, hasPage, past, upcoming } from "@/content/events";
+import { eventPhotos, photoSrc } from "@/content/photos";
 import { chapterAwards, site } from "@/content/site";
 
-const purpose = "We help BUET students learn computing beyond the syllabus, meet the people who practise it, and lead work of their own.".split(" ");
+const purpose = "Learn computing beyond the syllabus, meet the people who practise it, and lead work of your own.".split(" ");
+
+// Event, photograph, and how far across it (in %) the middle of the closed panel sits
+const featured: [string, string, number][] = [["devsprint-2024", "02", 45], ["gamejam-2023", "03", 45], ["how-to-research-paper", "02", 35], ["event-extraction", "01", 50], ["django-workshop", "02", 57]];
+const panels = featured.map(([slug, id, focus]) => {
+  const e = events.find((x) => x.slug === slug)!;
+  return { slug, focus, title: e.title, when: formatDate(e), summary: e.summary, src: asset(photoSrc(slug, id)), alt: eventPhotos[slug].find((x) => x.id === id)!.alt };
+});
 
 export default function Home() {
   // The next event if one is dated ahead, otherwise the last one held
@@ -42,25 +51,32 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="featured" aria-label="Events we have held">
+        <div className="wrap"><EventPanels panels={panels} /></div>
+      </section>
+
       <Activities />
 
       <section className="section">
         <div className="wrap">
           <div className="section__head"><h2>Recent events</h2><Link href="/events">View all events</Link></div>
-          <EventTable events={events.filter((e) => e !== lead).slice(0, 5)} />
+          <EventCards lead events={past.filter((e) => eventPhotos[e.slug]).slice(0, 4)} />
         </div>
       </section>
 
       <History />
 
       <section className="section">
-        <div className="wrap split">
-          <div>
-            <h2>Best CS Student Branch Chapter, 2022</h2>
-            <p className="lead">Awarded to us by the IEEE Computer Society Bangladesh Chapter. Our members have won scholarships and contests of their own.</p>
-            <p><Link href="/about#recognition">View all awards</Link></p>
+        <div className="wrap">
+          <div className="award">
+            <Image src={asset("/photos/best-chapter-2022.webp")} alt="Certificate of achievement: Best CS Student Branch Chapter, 2022" width={1700} height={1202} sizes="(max-width: 900px) 100vw, 56vw" />
+            <div>
+              <h2>Best CS Student Branch Chapter, 2022</h2>
+              <p className="lead">Awarded to us by the IEEE Computer Society Bangladesh Chapter. Our members have won scholarships and contests of their own.</p>
+              <p><Link href="/about#recognition">View all awards</Link></p>
+            </div>
           </div>
-          <Honours awards={chapterAwards.filter((a) => !a.title.startsWith("Best CS")).slice(0, 4)} />
+          <Honours row awards={chapterAwards.filter((a) => !a.title.startsWith("Best CS")).slice(0, 4)} />
         </div>
       </section>
 

@@ -1,10 +1,6 @@
 /** From the committee cards on the chapter's Facebook page, 13 September 2026. Confirm spellings with each person. */
-export type Member = {
-  name: string;
-  role: string;
-  /** Portrait photo, 4:5. Save it in /public/team and set e.g. "/team/chair.jpg". */
-  photo?: string;
-};
+/** Portraits are found by name: see src/components/Person.tsx. */
+export type Member = { name: string; role: string };
 
 export const term = "2026–27";
 
@@ -32,8 +28,8 @@ export const committees: { name: string; chair: string; coordinators?: string; e
 ];
 
 export const members: { group: string; names: string[] }[] = [
-  { group: "Executive members", names: ["Moshiur Rahman Anonda", "Arafat Rahman", "Gopal Roy", "Irham Dipra", "Mashruf Alam"] },
-  { group: "Associate executive members", names: ["Solaiman Seyam", "Shuvodip Das", "Zannatun Nayeem Ohee"] },
+  { group: "Executive members", names: ["Moshiur Rahman Anonda", "Arafat Rahman", "Gopal Roy", "Irham Dipra"] },
+  { group: "Associate executive members", names: ["Solaiman Seyam", "Shuvodip Das", "Zannatun Nayeem Ohee", "Mashruf Alam"] },
   { group: "Affiliate members", names: ["Kazi Fahin Abraz Abir", "Zarif Mahir", "Turjjo Paul", "Nafis Iqbal", "Rafsan Rahman", "Sayeeb Rahman", "Shafnan Wasif", "Sumaiya Sultana Labiba", "Ramisa Musarrat Sujana", "Sadman Zaman", "Ahammad Shawki", "Fahim Muhtamim", "Farhan Anjum", "Fatin Nehal Zubaeer", "Jahin Hasan Sneha", "Lamia Buruz", "Mahdiat Tarannum", "Nusaiba Nehleen Bhuiyan", "Niloy Das", "Protik Roy", "Joyshree Mukharjee Joya", "Nawshin Jamin", "Rahat Mohashin Zarif", "Aditya Roy", "Fariha Forhad", "Khandoker Naeemul Haque", "Abu Ubida Wadi", "Sanonda Deb"] },
 ];
 

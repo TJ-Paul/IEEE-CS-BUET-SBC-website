@@ -8,33 +8,32 @@ export const metadata: Metadata = { title: "Committee", description: `The ${term
 export default function Team() {
   return (
     <>
-      <PageHeader title={`Committee ${term}`}>The students who run the chapter this year.</PageHeader>
+      <PageHeader title={`Committee ${term}`} photo={{ src: "/photos/events/future-of-ai-in-healthcare/01.webp", alt: "Members and guests after the seminar in October 2026", position: "50% 70%" }}>The students who run the chapter this year.</PageHeader>
       <section className="section">
-        <div className="wrap split">
-          <h2>Officers</h2>
-          <ul className="people">{officers.map((m) => <Person key={m.role} member={m} />)}</ul>
+        <div className="wrap">
+          <div className="section__head"><h2>Officers</h2></div>
+          <ul className="people">{officers.map((m) => <Person key={m.name} name={m.name} role={m.role} />)}</ul>
         </div>
       </section>
       <section className="section section--tint">
         <div className="wrap">
           <div className="section__head"><h2>Committees</h2></div>
-          <table className="table">
-            <thead><tr><th scope="col">Committee</th><th scope="col">Chair</th><th scope="col">Coordinator</th><th scope="col">Executive</th></tr></thead>
-            <tbody>{committees.map((c) => (
-              <tr key={c.name}>
-                <th scope="row">{c.name}</th>
-                <td data-label="Chair">{c.chair}</td>
-                <td data-label="Coordinator">{c.coordinators}</td>
-                <td data-label="Executive">{c.executive}</td>
-              </tr>
-            ))}</tbody>
-          </table>
+          <div className="teams">{committees.map((c) => (
+            <section key={c.name}>
+              <h3>{c.name}</h3>
+              <ul className="people people--row">
+                <Person name={c.chair} role="Chair" />
+                {c.coordinators?.split(", ").map((n) => <Person key={n} name={n} role="Coordinator" />)}
+                {c.executive && <Person name={c.executive} role="Executive" />}
+              </ul>
+            </section>
+          ))}</div>
         </div>
       </section>
       <section className="section">
-        <div className="wrap split">
-          <h2>Members</h2>
-          <div className="rolls">{members.map((g) => <div key={g.group}><h3>{g.group}</h3><ul>{g.names.map((n) => <li key={n}>{n}</li>)}</ul></div>)}</div>
+        <div className="wrap">
+          <div className="section__head"><h2>Members</h2></div>
+          <div className="groups">{members.map((g) => <section key={g.group}><h3>{g.group}</h3><ul className="people people--small">{g.names.map((n) => <Person key={n} name={n} />)}</ul></section>)}</div>
         </div>
       </section>
       <section className="section section--tint">

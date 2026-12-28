@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Contact", description: "Contact the 
 export default function Contact() {
   return (
     <>
-      <PageHeader title="Contact">For membership, speaking, sponsorship and general enquiries.</PageHeader>
+      <PageHeader title="Contact" photo={{ src: "/photos/events/how-to-research-paper/05.webp", alt: "A seminar hall in the ECE Building during an event, seen from the back row" }}>For membership, speaking, sponsorship and general enquiries.</PageHeader>
       <section className="section">
         <div className="wrap split split--reverse">
           <div><h2>Send a message</h2><ContactForm /></div>

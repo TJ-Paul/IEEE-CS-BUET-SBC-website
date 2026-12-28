@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Open_Sans, STIX_Two_Text } from "next/font/google";
+import { Arrivals } from "@/components/Arrivals";
+import { Glide } from "@/components/Glide";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { isDemo } from "@/content/asset";
@@ -19,12 +21,14 @@ export const viewport: Viewport = { themeColor: "#ffffff" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${serif.variable} ${sans.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${serif.variable} ${sans.variable}`}>
       <body>
         <a className="skip" href="#main">Skip to content</a>
         <SiteHeader />
         <main id="main" tabIndex={-1}>{children}</main>
         <SiteFooter />
+        <Arrivals />
+        <Glide />
       </body>
     </html>
   );

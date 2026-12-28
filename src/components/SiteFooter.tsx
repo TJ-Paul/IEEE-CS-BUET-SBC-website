@@ -1,4 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
+import { asset } from "@/content/asset";
 import { photoCredits } from "@/content/history";
 import { site } from "@/content/site";
 
@@ -7,6 +9,7 @@ export function SiteFooter() {
     <footer className="footer">
       <div className="wrap footer__grid">
         <div>
+          <Image className="footer__seal" src={asset("/brand/buet-white.svg")} width={84} height={84} alt="BUET" unoptimized />
           <p className="footer__name">{site.name}</p>
           <address>{site.address.map((l) => <span key={l}>{l}</span>)}</address>
         </div>

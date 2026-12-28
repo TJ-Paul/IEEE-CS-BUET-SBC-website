@@ -11,6 +11,7 @@ export function SiteHeader() {
   const path = usePathname();
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
+  const bar = useRef<HTMLElement>(null);
 
   useEffect(() => setOpen(false), [path]);
   useEffect(() => {
@@ -24,8 +25,22 @@ export function SiteHeader() {
     return () => removeEventListener("keydown", onKey);
   }, [open]);
 
+  // The menu leaves while reading down and comes back on the way up
+  useEffect(() => {
+    let last = scrollY;
+    const onScroll = () => {
+      const y = scrollY, el = bar.current!;
+      if (Math.abs(y - last) < 6) return;
+      el.toggleAttribute("data-away", y > last && y > 300 && !open && !el.contains(document.activeElement));
+      el.toggleAttribute("data-over", y > 60);
+      last = y;
+    };
+    addEventListener("scroll", onScroll, { passive: true });
+    return () => removeEventListener("scroll", onScroll);
+  }, [open]);
+
   return (
-    <header className="header">
+    <header ref={bar} className="header" onFocus={() => bar.current!.removeAttribute("data-away")}>
       <nav className="meta" aria-label="IEEE sites">
         <ul className="wrap">
           {site.ieeeSites.map((s) => <li key={s.href}><a href={s.href}>{s.label}</a></li>)}
@@ -49,9 +64,10 @@ export function SiteHeader() {
             ))}
           </ul>
         </nav>
-        <a href="https://www.ieee.org/" className="masthead__ieee">
-          <Image {...site.ieeeLogo} src={asset(site.ieeeLogo.src)} alt="IEEE" unoptimized loading="eager" />
-        </a>
+        <div className="masthead__marks">
+          <a href="https://www.buet.ac.bd/"><Image src={asset("/brand/buet.svg")} width={52} height={52} alt="BUET" unoptimized loading="eager" /></a>
+          <a href="https://www.ieee.org/"><Image {...site.ieeeLogo} src={asset(site.ieeeLogo.src)} alt="IEEE" unoptimized loading="eager" /></a>
+        </div>
       </div>
     </header>
   );

@@ -14,7 +14,7 @@ const reasons = [
 export default function Membership() {
   return (
     <>
-      <PageHeader title="Membership" photo={{ src: "/photos/ece-front.webp", alt: "The ECE Building at BUET in daylight" }}>The chapter last recruited in August 2026, at the BUET Annual Club Fair.</PageHeader>
+      <PageHeader title="Membership" photo={{ src: "/photos/events/club-fair-2026/03.webp", alt: "Members talk to visitors at the chapter’s Club Fair stall", position: "50% 55%" }}>The chapter last recruited in August 2026, at the BUET Annual Club Fair.</PageHeader>
       <section className="section">
         <div className="wrap split">
           <h2>Why join</h2>

@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Gallery } from "@/components/Gallery";
 import { PageHeader } from "@/components/PageHeader";
 import { events, formatDate, hasPage, upcoming } from "@/content/events";
+import { eventPhotos, photoSrc } from "@/content/photos";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -18,10 +20,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function EventPage({ params }: Props) {
   const event = find((await params).slug);
   if (!event) notFound();
+  const photos = eventPhotos[event.slug];
   const facts = [["Type", event.type], ["Date", formatDate(event)], ["Time", event.time], ["Venue", event.venue], ["With", event.partners]].filter(([, v]) => v);
   return (
     <>
-      <PageHeader title={event.title}>{event.summary}</PageHeader>
+      <PageHeader title={event.title} photo={photos && { src: photoSrc(event.slug, photos[0].id), alt: photos[0].alt }}>{event.summary}</PageHeader>
       <section className="section">
         <div className="wrap split split--reverse">
           <div className="prose">
@@ -42,6 +45,14 @@ export default async function EventPage({ params }: Props) {
           <dl className="facts">{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
         </div>
       </section>
+      {photos && (
+        <section className="section section--tint">
+          <div className="wrap">
+            <div className="section__head"><h2>Photographs</h2></div>
+            <Gallery slug={event.slug} photos={photos} />
+          </div>
+        </section>
+      )}
     </>
   );
 }

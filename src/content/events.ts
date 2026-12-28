@@ -1,3 +1,5 @@
+import { eventPhotos } from "./photos";
+
 /** Taken from the chapter's Facebook page. Newest first. */
 export type ChapterEvent = {
   slug: string;
@@ -83,7 +85,7 @@ export const events: ChapterEvent[] = [
     slug: "gamejam-2023", title: "GameJam 2023", type: "Competition", date: "2023-01-07", when: "January 2023", partners: "Airwrk and Era InfoTech (sponsors)",
     summary: "The chapter’s own game-making contest, with 68 teams.",
     details: ["Sixty-eight teams entered the online round from 3 to 7 January. Fifteen went on to the onsite final, and seven received awards."],
-    results: [{ heading: "Awards", rows: [["Triple Trouble", "Moonfire"], ["BdeshiMatter", "Everything Does That!"], ["Ekta_Team", "Genos the rebellious bot"], ["Chutki Pulkay", "Jadur Sopno"], ["Checkpoint", "Asteroids"], ["Best BUET Junior", "The Empty Set, for Infinitely Warped"], ["Best Theme", "GameJam-Jackpots, for Glitch"]] }],
+    results: [{ heading: "Awards", rows: [["Champion", "Triple Trouble, for Moonfire"], ["First runner-up", "BdeshiMatter, for Everything Does That!"], ["Second runner-up", "Ekta_Team, for Genos the rebellious bot"], ["Chutki Pulkay", "Jadur Sopno"], ["Checkpoint", "Asteroids"], ["Best BUET Junior", "The Empty Set, for Infinitely Warped"], ["Best Theme", "GameJam-Jackpots, for Glitch"]] }],
   },
   // 2022
   { slug: "pygame-workshop", title: "Basic Game Development with Pygame", type: "Workshop", date: "2022-12-28", time: "7:30 PM", venue: "Online", summary: "A first game in Python, ahead of GameJam 2023." },
@@ -120,7 +122,7 @@ const today = new Date().toISOString().slice(0, 10);
 export const upcoming = events.filter((e) => e.date >= today).reverse();
 export const past = events.filter((e) => e.date < today);
 
-export const hasPage = (e: ChapterEvent) => Boolean(e.details || e.speakers || e.results || e.links || e.registerUrl) || e.date >= today;
+export const hasPage = (e: ChapterEvent) => Boolean(e.details || e.speakers || e.results || e.links || e.registerUrl || eventPhotos[e.slug]) || e.date >= today;
 
 export const formatDate = (e: ChapterEvent) =>
   e.when ?? new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(e.date));
