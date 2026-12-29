@@ -3,11 +3,13 @@
 import { useId, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import type { Award } from "@/content/site";
+import { words } from "@/content/words";
+import { digits, type Lang } from "@/data/events";
 
 const BRIEF = 5;
 
 /** Awards by year. `brief` shows only the first five on phones until the rest are asked for. */
-export function Honours({ awards, row, brief }: { awards: Award[]; row?: boolean; brief?: boolean }) {
+export function Honours({ awards, row, brief, lang = "en" }: { awards: Award[]; lang?: Lang; row?: boolean; brief?: boolean }) {
   const [all, setAll] = useState(false);
   const id = useId();
   const box = useRef<HTMLDivElement>(null);
@@ -29,9 +31,9 @@ export function Honours({ awards, row, brief }: { awards: Award[]; row?: boolean
   return (
     <div ref={box}>
       <ul className="honours" id={id} data-row={row || undefined} data-brief={short || undefined}>
-        {awards.map((a) => <li key={a.year + a.title + a.by}><span>{a.year}</span><div><h3>{a.title}</h3><p>{a.by}</p></div></li>)}
+        {awards.map((a) => <li key={a.year + a.title + a.by}><span>{digits(a.year, lang)}</span><div lang="en"><h3>{a.title}</h3><p>{a.by}</p></div></li>)}
       </ul>
-      {short && <button type="button" className="btn btn--line honours__all" aria-controls={id} onClick={show}>Show all {awards.length} awards</button>}
+      {short && <button type="button" className="btn btn--line honours__all" aria-controls={id} onClick={show}>{words[lang].showAllAwards(digits(awards.length, lang))}</button>}
     </div>
   );
 }

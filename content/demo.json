@@ -1,0 +1,63 @@
+{
+  "on": true,
+  "login": { "username": "admin", "password": "buet-demo" },
+  "applications": { "open": true, "closesIn": 21 },
+  "events": [
+    {
+      "slug": "sample-git-workshop",
+      "title": "Sample workshop: Git and GitHub",
+      "type": "Workshop",
+      "inDays": 12,
+      "start": "15:00",
+      "end": "17:00",
+      "venue": "IAC Seminar Room, ECE Building, BUET",
+      "summary": "A made-up event that shows how registration works.",
+      "summaryBn": "নিবন্ধন কীভাবে কাজ করে, তা দেখানোর জন্য একটি কাল্পনিক অনুষ্ঠান।",
+      "details": ["This event is not real. It is here so you can try the register button, the places left and the calendar links."],
+      "registration": { "open": true, "seats": 40 }
+    },
+    {
+      "slug": "sample-career-talk",
+      "title": "Sample talk: A First Job in Software",
+      "type": "Careers",
+      "inDays": 26,
+      "start": "14:30",
+      "end": "16:00",
+      "venue": "Online",
+      "summary": "A made-up event that is announced before registration opens.",
+      "summaryBn": "নিবন্ধন শুরুর আগে ঘোষণা করা একটি কাল্পনিক অনুষ্ঠান।",
+      "registration": { "open": false }
+    },
+    {
+      "slug": "sample-game-jam",
+      "title": "Sample contest: Weekend Game Jam",
+      "type": "Competition",
+      "inDays": 47,
+      "summary": "A made-up event with only a date to save.",
+      "summaryBn": "শুধু তারিখ জানিয়ে রাখা একটি কাল্পনিক অনুষ্ঠান।"
+    }
+  ],
+  "entries": [
+    { "id": "s1", "kind": "message", "ago": 5, "status": "new", "name": "Sample Visitor", "email": "visitor@example.com", "answers": { "subject": "Speaking at an event", "message": "I work on compilers and would be glad to give a talk in spring. Which weekday suits your students best?" } },
+    { "id": "s2", "kind": "message", "ago": 30, "status": "new", "name": "Sample Company", "email": "events@example.com", "answers": { "subject": "Sponsorship and partnership", "message": "We would like to support your next contest. Could you send us the dates and what a sponsor receives?" } },
+    { "id": "s3", "kind": "message", "ago": 98, "status": "answered", "name": "Sample Student", "email": "student@example.com", "answers": { "subject": "Membership", "message": "Can first-year students join the chapter, or do we wait until second year?" } },
+    { "id": "s4", "kind": "application", "ago": 3, "status": "new", "name": "Sample Applicant One", "email": "one@example.com", "answers": { "student": "2305001", "phone": "", "teams": "Technical, Program", "why": "I enjoyed the workshops last year and want to help run the next ones.", "work": "A small bus timetable app for my hall." } },
+    { "id": "s5", "kind": "application", "ago": 21, "status": "new", "name": "Sample Applicant Two", "email": "two@example.com", "answers": { "student": "2405002", "phone": "", "teams": "Graphics & Design, Publication", "why": "I design posters for my batch and would like to learn how a team works on them.", "work": "" } },
+    { "id": "s6", "kind": "application", "ago": 52, "status": "shortlisted", "name": "Sample Applicant Three", "email": "three@example.com", "note": "Good answers. Ask about time in exam weeks.", "answers": { "student": "2305003", "phone": "", "teams": "Organizing", "why": "I like planning events and keeping people on time.", "work": "Helped run a school science fair." } },
+    { "id": "s7", "kind": "application", "ago": 75, "status": "accepted", "name": "Sample Applicant Four", "email": "four@example.com", "answers": { "student": "2305004", "phone": "", "teams": "Photography & Videography", "why": "I already photograph events in my department.", "work": "A photo story on the library." } },
+    { "id": "s8", "kind": "registration", "event": "sample-git-workshop", "ago": 2, "status": "registered", "name": "Sample Guest One", "email": "guest1@example.com", "answers": { "from": "CSE ’24" } },
+    { "id": "s9", "kind": "registration", "event": "sample-git-workshop", "ago": 9, "status": "registered", "name": "Sample Guest Two", "email": "guest2@example.com", "answers": { "from": "EEE ’23" } },
+    { "id": "s10", "kind": "registration", "event": "sample-git-workshop", "ago": 14, "status": "registered", "name": "Sample Guest Three", "email": "guest3@example.com", "answers": { "from": "ME ’24" } },
+    { "id": "s11", "kind": "registration", "event": "sample-git-workshop", "ago": 28, "status": "cancelled", "name": "Sample Guest Four", "email": "guest4@example.com", "answers": { "from": "CSE ’23" } }
+  ],
+  "subscribers": [
+    { "email": "reader1@example.com", "ago": 6 },
+    { "email": "reader2@example.com", "ago": 40, "lang": "bn" },
+    { "email": "reader3@example.com", "ago": 120 },
+    { "email": "reader4@example.com", "ago": 210 },
+    { "email": "reader5@example.com", "ago": 400, "lang": "bn" }
+  ],
+  "updates": [
+    { "id": "u1", "ago": 72, "to": 3, "subject": "Sample update: a workshop next month", "body": "Hello,\n\nWe are planning a workshop on Git and GitHub. Registration is open on our website.\n\nIEEE CS BUET" }
+  ]
+}

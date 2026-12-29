@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { programmes } from "@/content/site";
+import { words } from "@/content/words";
+import type { Lang } from "@/data/events";
 
 // One picture per activity, in the order of `programmes`
 const pictures = [
@@ -19,7 +20,8 @@ const TURN = 6000;
  * What the chapter organises, with a wall of windows that draws whichever activity is being read.
  * On small screens it all fits one screen: the wall takes turns by itself until it is swiped or a small picture is tapped.
  */
-export function Activities() {
+export function Activities({ lang }: { lang: Lang }) {
+  const { programmes } = words[lang];
   const [now, setNow] = useState(0);
   const [auto, setAuto] = useState(false);
   const touched = useRef(false);
@@ -32,7 +34,7 @@ export function Activities() {
       if (phone.matches) return;
       const { top, height } = root.current!.getBoundingClientRect();
       const t = (innerHeight * 0.62 - top) / height;
-      setNow(Math.max(0, Math.min(programmes.length - 1, Math.floor(t * programmes.length))));
+      setNow(Math.max(0, Math.min(pictures.length - 1, Math.floor(t * pictures.length))));
     };
     read();
     addEventListener("scroll", read, { passive: true });
@@ -45,7 +47,7 @@ export function Activities() {
 
   useEffect(() => {
     if (!auto) return;
-    const turn = setTimeout(() => setNow((now + 1) % programmes.length), TURN);
+    const turn = setTimeout(() => setNow((now + 1) % pictures.length), TURN);
     return () => clearTimeout(turn);
   }, [auto, now]);
 

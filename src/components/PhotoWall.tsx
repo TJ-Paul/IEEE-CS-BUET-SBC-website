@@ -6,6 +6,8 @@ import { type CSSProperties, useRef, useState } from "react";
 import { PlayIcon } from "@/components/PlayIcon";
 import { useHold } from "@/components/useHold";
 import { asset } from "@/content/asset";
+import { words } from "@/content/words";
+import type { Lang } from "@/data/events";
 
 export type WallPhoto = { href: string; title: string; src: string };
 
@@ -15,7 +17,7 @@ const COLUMNS = 4;
  * Event photographs in columns that glide without end, each against its neighbour. Pointing at the wall, or
  * the button, holds it still. The list below holds the same links, so these are left out for screen readers and the Tab key.
  */
-export function PhotoWall({ photos }: { photos: WallPhoto[] }) {
+export function PhotoWall({ photos, lang }: { photos: WallPhoto[]; lang: Lang }) {
   const [paused, setPaused] = useState(false);
   const [over, setOver] = useState(false);
   const wall = useRef<HTMLDivElement>(null);
@@ -37,7 +39,7 @@ export function PhotoWall({ photos }: { photos: WallPhoto[] }) {
           </div>
         ))}
       </div>
-      <button type="button" className="wall__pause" aria-label={paused ? "Play the photographs" : "Pause the photographs"} onClick={() => setPaused(!paused)}>
+      <button type="button" className="wall__pause" aria-label={paused ? words[lang].playPhotos : words[lang].pausePhotos} onClick={() => setPaused(!paused)}>
         <PlayIcon paused={paused} />
       </button>
     </>

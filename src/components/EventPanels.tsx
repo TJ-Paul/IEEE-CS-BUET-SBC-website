@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRef, useState, type CSSProperties } from "react";
 import { useCarousel } from "./useCarousel";
 
-export type Panel = { slug: string; title: string; when: string; summary: string; src: string; alt: string; focus: number };
+export type Panel = { href: string; title: string; when: string; summary: string; src: string; alt: string; focus: number };
 
 /** Photographs side by side. The one pointed at or focused opens; on small screens they become an endless row to swipe. */
 export function EventPanels({ panels }: { panels: Panel[] }) {
@@ -16,9 +16,9 @@ export function EventPanels({ panels }: { panels: Panel[] }) {
   return (
     <ul className="panels" ref={row} style={{ "--n": panels.length } as CSSProperties}>
       {panels.map((p, i) => (
-        <li key={p.slug} style={{ "--i": i } as CSSProperties} data-open={i === open || undefined}>
+        <li key={p.href} style={{ "--i": i } as CSSProperties} data-open={i === open || undefined}>
           <Link
-            href={`/events/${p.slug}`}
+            href={p.href}
             style={{ "--x": `${-p.focus}%` } as CSSProperties}
             onPointerEnter={(e) => { if (e.pointerType === "mouse") setOpen(i); }}
             onFocus={(e) => { if (e.currentTarget.matches(":focus-visible")) setOpen(i); }}

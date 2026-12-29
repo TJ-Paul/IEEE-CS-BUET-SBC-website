@@ -5,10 +5,13 @@ import { useRef, useState } from "react";
 import { PlayIcon } from "@/components/PlayIcon";
 import { useHold } from "@/components/useHold";
 
+import { words } from "@/content/words";
+import type { Lang } from "@/data/events";
+
 export type Headline = { href: string; title: string; when: string };
 
 /** Event headlines that run across the page like a news line. Pointing at it, touching it or the button holds it still. */
-export function Ticker({ label, items }: { label: string; items: Headline[] }) {
+export function Ticker({ label, items, lang }: { label: string; lang: Lang; items: Headline[] }) {
   const [paused, setPaused] = useState(false);
   const [touched, setTouched] = useState(false);
   const line = useRef<HTMLDivElement>(null);
@@ -28,7 +31,7 @@ export function Ticker({ label, items }: { label: string; items: Headline[] }) {
           ))}
         </div>
       </div>
-      <button type="button" aria-label={paused ? "Play the news line" : "Pause the news line"} onClick={() => setPaused(!paused)}>
+      <button type="button" aria-label={paused ? words[lang].playNews : words[lang].pauseNews} onClick={() => setPaused(!paused)}>
         <PlayIcon paused={paused} />
       </button>
     </aside>

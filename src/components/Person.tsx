@@ -1,15 +1,20 @@
 import Image from "next/image";
+import { Icon } from "@/components/ContactLink";
 import { asset } from "@/content/asset";
+import { type Person as Someone, portrait } from "@/data/people";
 
-/** "Md. Usha Khan" is at /public/team/md-usha-khan.webp */
-const portrait = (name: string) => `/team/${name.toLowerCase().replace(/\./g, "").replace(/\s+/g, "-")}.webp`;
+const initials = (name: string) => name.split(/\s+/).filter((w) => !/^(md|mohammad|kazi|sheikh)\.?$/i.test(w)).slice(0, 2).map((w) => w[0]).join("");
 
-export function Person({ name, role }: { name: string; role?: string }) {
+export function Person({ person: { name, role, photo, linkedin, github } }: { person: Someone }) {
+  const links = [{ of: "linkedin" as const, label: "LinkedIn", href: linkedin }, { of: "github" as const, label: "GitHub", href: github }].filter((l) => l.href);
   return (
     <li className="person">
-      <div className="person__photo"><Image src={asset(portrait(name))} alt="" width={480} height={600} sizes="(max-width: 700px) 50vw, 280px" /></div>
+      <div className="person__photo">{photo
+        ? <Image src={asset(portrait(photo))} alt="" width={480} height={600} sizes="(max-width: 700px) 50vw, 280px" />
+        : <span aria-hidden="true">{initials(name)}</span>}</div>
       <p className="person__name">{name}</p>
       {role && <p className="person__role">{role}</p>}
+      {links.length > 0 && <p className="person__links">{links.map((l) => <a key={l.of} href={l.href} aria-label={`${name} on ${l.label}`}><Icon of={l.of} /></a>)}</p>}
     </li>
   );
 }

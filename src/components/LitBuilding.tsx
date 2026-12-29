@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { PlayIcon } from "@/components/PlayIcon";
 import { asset } from "@/content/asset";
+import { words } from "@/content/words";
+import type { Lang } from "@/data/events";
 import { FRONT, PHOTO, lit, stairs, windows } from "@/content/lights";
 
 const WORDS = ["IEEE", "CS", "BUET"];
@@ -12,7 +14,8 @@ const centres = windows.map((w) => [(w[0][0] + w[2][0]) / 2, (w[0][1] + w[2][1])
 const front = { left: pct(FRONT.x, PHOTO.w), top: pct(FRONT.y, PHOTO.h), width: pct(FRONT.w, PHOTO.w), height: pct(FRONT.h, PHOTO.h) };
 
 /** The ECE Building at dusk. Its windows light up to spell the chapter's initials, and answer the pointer. */
-export function LitBuilding() {
+export function LitBuilding({ lang }: { lang: Lang }) {
+  const t = words[lang];
   const glass = useRef<HTMLCanvasElement>(null);
   const glow = useRef<HTMLCanvasElement>(null);
   const paused = useRef(false);
@@ -105,14 +108,14 @@ export function LitBuilding() {
       <div className="scene__building">
         {/* A cut-out with transparency at one size, so next/image would add nothing */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={asset("/photos/ece-dusk.webp")} width={PHOTO.w} height={PHOTO.h} fetchPriority="high" alt="The ECE Building at BUET at dusk, its windows lighting up to spell IEEE, CS and BUET" />
+        <img src={asset("/photos/ece-dusk.webp")} width={PHOTO.w} height={PHOTO.h} fetchPriority="high" alt={t.buildingAlt} />
         <svg className="scene__stairs" viewBox={`0 0 ${PHOTO.w} ${PHOTO.h}`} aria-hidden="true">{stairs.map((p) => <polygon key={p} points={p} />)}</svg>
         <canvas ref={glow} className="scene__glow" width={185} height={150} style={front} aria-hidden="true" />
         <canvas ref={glass} className="scene__glass" width={FRONT.w} height={FRONT.h} style={front} aria-hidden="true" />
       </div>
       <button className="scene__pause" type="button" onClick={() => { paused.current = !paused.current; setPaused(paused.current); }}>
         <PlayIcon paused={isPaused} />
-        <span key={String(isPaused)} className="fresh">{isPaused ? "Play lights" : "Pause lights"}</span>
+        <span key={String(isPaused)} className="fresh">{isPaused ? t.playLights : t.pauseLights}</span>
       </button>
     </div>
   );

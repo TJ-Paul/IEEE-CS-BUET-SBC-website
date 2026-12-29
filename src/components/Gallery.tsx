@@ -3,7 +3,7 @@
 import { type CSSProperties, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { asset } from "@/content/asset";
-import { type EventPhoto, photoSrc } from "@/content/photos";
+import { type EventPhoto, photoSrc } from "@/data/events";
 
 /** An event's photographs in even rows. Choosing one opens it large; swipe, use the arrow keys or the buttons to move through the set. */
 export function Gallery({ slug, photos }: { slug: string; photos: EventPhoto[] }) {

@@ -7,13 +7,6 @@ export const site = {
   email: "ieeecsbuetsbc@gmail.com",
   facebook: "https://www.facebook.com/ieeebuetcs/",
   address: ["Bangladesh University of Engineering and Technology", "Dhaka, Bangladesh"],
-  nav: [
-    { href: "/about", label: "About" },
-    { href: "/events", label: "Events" },
-    { href: "/team", label: "Committee" },
-    { href: "/membership", label: "Membership" },
-    { href: "/contact", label: "Contact" },
-  ],
   /** Official IEEE Master Brand, unmodified. Never recolour it or show it smaller than 100 x 33 px. */
   ieeeLogo: { src: "/brand/ieee-black.png", width: 287, height: 84 },
   /** Links IEEE asks its sites to carry at the top, in this order. */
@@ -34,13 +27,6 @@ export const site = {
   ],
 };
 
-export const programmes = [
-  { title: "Technical talks", text: "Researchers and engineers on their own work, from AI in healthcare to quantum computing and the cost of software failure." },
-  { title: "Workshops", text: "Hands-on sessions in Django, Java, Pygame, deep learning, security and speech recognition for Bengali." },
-  { title: "Competitions", text: "Our own DevSprint, GameJam and CTF, and contests co-hosted with BUET CSE Fest." },
-  { title: "Professional development", text: "The CareerBytes series, and sessions with bKash, Robi, Optimizely and Hammershot Games." },
-];
-
 export type Award = { year: string; title: string; by: string };
 
 /** Won by the chapter and its members. Source: the chapter's Facebook page. A year is when it was won, or when we posted it. */
@@ -56,13 +42,6 @@ export const chapterAwards: Award[] = [
   { year: "2021", title: "International Blockchain Olympiad, silver", by: "Aniruddha Ganguly, Aftarul Islam Monmoy and Tasin Ishmam" },
   { year: "2021", title: "Upsilon Pi Epsilon Honor Society Award", by: "Tasin Ishmam" },
   { year: "2020", title: "Richard E. Merwin Student Scholarship", by: "Kazi Sajeed Mehrab" },
-];
-
-/** Partners and sponsors named on the chapter's Facebook page. */
-export const partners = [
-  { group: "Industry", names: "Robi Axiata, bKash, Hammershot Games, Marico Bangladesh, NetCom Learning, Microsoft, Sheba Platform, bongoDev, Optimizely, OpenRefactory, CodeCrafters International, Computer Mania BD, Airwrk, Era InfoTech and Banglalink AppLink" },
-  { group: "At BUET", names: "Department of CSE, BUET ACM Chapter, Entrepreneurship Development Club, Cyber Security Club, BSADD, IEEE BUET Student Branch and BUET CSE Fest" },
-  { group: "Elsewhere", names: "IEEE Computer Society Bangladesh Chapter, Bengali.AI, CUET Department of ETE and Outbox" },
 ];
 
 /** Awards of the parent IEEE BUET Student Branch and its members. Source: eee.buet.ac.bd */

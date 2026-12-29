@@ -1,0 +1,501 @@
+{
+  "term": "2026–27",
+  "teams": [
+    {
+      "name": "Officers",
+      "kind": "officers"
+    },
+    {
+      "name": "Technical",
+      "kind": "committee"
+    },
+    {
+      "name": "Program",
+      "kind": "committee"
+    },
+    {
+      "name": "Organizing",
+      "kind": "committee"
+    },
+    {
+      "name": "Outreach & Networking",
+      "kind": "committee"
+    },
+    {
+      "name": "Publication",
+      "kind": "committee"
+    },
+    {
+      "name": "Graphics & Design",
+      "kind": "committee"
+    },
+    {
+      "name": "Photography & Videography",
+      "kind": "committee"
+    },
+    {
+      "name": "Executive members",
+      "kind": "group"
+    },
+    {
+      "name": "Associate executive members",
+      "kind": "group"
+    },
+    {
+      "name": "Affiliate members",
+      "kind": "group"
+    }
+  ],
+  "people": [
+    {
+      "id": "sakif-naieb-raiyan",
+      "name": "Sakif Naieb Raiyan",
+      "team": "Officers",
+      "role": "Chairperson",
+      "photo": "sakif-naieb-raiyan"
+    },
+    {
+      "id": "mehedi-khan",
+      "name": "Mehedi Khan",
+      "team": "Officers",
+      "role": "Vice-Chairperson, Technical",
+      "photo": "mehedi-khan"
+    },
+    {
+      "id": "raihan-rashid",
+      "name": "Raihan Rashid",
+      "team": "Officers",
+      "role": "Vice-Chairperson, Activity",
+      "photo": "raihan-rashid"
+    },
+    {
+      "id": "tamzeed-mahfuz",
+      "name": "Tamzeed Mahfuz",
+      "team": "Officers",
+      "role": "Vice-Chairperson, Strategy",
+      "photo": "tamzeed-mahfuz"
+    },
+    {
+      "id": "rafsan-jani-bin-islam",
+      "name": "Rafsan Jani Bin Islam",
+      "team": "Officers",
+      "role": "General Secretary",
+      "photo": "rafsan-jani-bin-islam"
+    },
+    {
+      "id": "rawnak-mubtasim-rafid",
+      "name": "Rawnak Mubtasim Rafid",
+      "team": "Officers",
+      "role": "Assistant General Secretary, Technical",
+      "photo": "rawnak-mubtasim-rafid"
+    },
+    {
+      "id": "umme-habiba-lamia",
+      "name": "Umme Habiba Lamia",
+      "team": "Officers",
+      "role": "Assistant General Secretary, Activity",
+      "photo": "umme-habiba-lamia"
+    },
+    {
+      "id": "mohammad-ashfaq-ur-rahman",
+      "name": "Mohammad Ashfaq-Ur-Rahman",
+      "team": "Officers",
+      "role": "Assistant General Secretary, Strategy",
+      "photo": "mohammad-ashfaq-ur-rahman"
+    },
+    {
+      "id": "sadia-binte-sayed",
+      "name": "Sadia Binte Sayed",
+      "team": "Officers",
+      "role": "Treasurer",
+      "photo": "sadia-binte-sayed"
+    },
+    {
+      "id": "sheikh-iftikharun-nisa",
+      "name": "Sheikh Iftikharun Nisa",
+      "team": "Officers",
+      "role": "Assistant Treasurer",
+      "photo": "sheikh-iftikharun-nisa"
+    },
+    {
+      "id": "amit-saha",
+      "name": "Amit Saha",
+      "team": "Technical",
+      "role": "Chair",
+      "photo": "amit-saha"
+    },
+    {
+      "id": "shah-mohammad-abdul-mannan",
+      "name": "Shah Mohammad Abdul Mannan",
+      "team": "Technical",
+      "role": "Coordinator",
+      "photo": "shah-mohammad-abdul-mannan"
+    },
+    {
+      "id": "dipit-saha",
+      "name": "Dipit Saha",
+      "team": "Technical",
+      "role": "Coordinator",
+      "photo": "dipit-saha"
+    },
+    {
+      "id": "k-m-intisar-uddin",
+      "name": "K M Intisar Uddin",
+      "team": "Technical",
+      "role": "Executive",
+      "photo": "k-m-intisar-uddin"
+    },
+    {
+      "id": "aurchi-chowdhury",
+      "name": "Aurchi Chowdhury",
+      "team": "Program",
+      "role": "Chair",
+      "photo": "aurchi-chowdhury"
+    },
+    {
+      "id": "zaki-rehnoom-unmona",
+      "name": "Zaki Rehnoom Unmona",
+      "team": "Program",
+      "role": "Coordinator",
+      "photo": "zaki-rehnoom-unmona"
+    },
+    {
+      "id": "sadman-sakib",
+      "name": "Sadman Sakib",
+      "team": "Organizing",
+      "role": "Chair",
+      "photo": "sadman-sakib"
+    },
+    {
+      "id": "md-usha-khan",
+      "name": "Md. Usha Khan",
+      "team": "Organizing",
+      "role": "Coordinator",
+      "photo": "md-usha-khan"
+    },
+    {
+      "id": "junayed-ahmed-khan",
+      "name": "Junayed Ahmed Khan",
+      "team": "Organizing",
+      "role": "Executive",
+      "photo": "junayed-ahmed-khan"
+    },
+    {
+      "id": "ibtida-bin-ahmed",
+      "name": "Ibtida Bin Ahmed",
+      "team": "Outreach & Networking",
+      "role": "Chair",
+      "photo": "ibtida-bin-ahmed"
+    },
+    {
+      "id": "arijit-kundu",
+      "name": "Arijit Kundu",
+      "team": "Outreach & Networking",
+      "role": "Executive",
+      "photo": "arijit-kundu"
+    },
+    {
+      "id": "fariha-ifrat",
+      "name": "Fariha Ifrat",
+      "team": "Publication",
+      "role": "Chair",
+      "photo": "fariha-ifrat"
+    },
+    {
+      "id": "farzin-awsaf-zaman",
+      "name": "Farzin Awsaf Zaman",
+      "team": "Publication",
+      "role": "Executive",
+      "photo": "farzin-awsaf-zaman"
+    },
+    {
+      "id": "mehedi-mim",
+      "name": "Mehedi Mim",
+      "team": "Graphics & Design",
+      "role": "Chair",
+      "photo": "mehedi-mim"
+    },
+    {
+      "id": "nabiha-tahseen",
+      "name": "Nabiha Tahseen",
+      "team": "Graphics & Design",
+      "role": "Coordinator",
+      "photo": "nabiha-tahseen"
+    },
+    {
+      "id": "adib-bin-iqbal",
+      "name": "Adib Bin Iqbal",
+      "team": "Graphics & Design",
+      "role": "Executive",
+      "photo": "adib-bin-iqbal"
+    },
+    {
+      "id": "atika-tabassum-suchi",
+      "name": "Atika Tabassum Suchi",
+      "team": "Photography & Videography",
+      "role": "Chair",
+      "photo": "atika-tabassum-suchi"
+    },
+    {
+      "id": "sheikh-ibtesham-bhuban",
+      "name": "Sheikh Ibtesham Bhuban",
+      "team": "Photography & Videography",
+      "role": "Executive",
+      "photo": "sheikh-ibtesham-bhuban"
+    },
+    {
+      "id": "moshiur-rahman-anonda",
+      "name": "Moshiur Rahman Anonda",
+      "team": "Executive members",
+      "photo": "moshiur-rahman-anonda"
+    },
+    {
+      "id": "arafat-rahman",
+      "name": "Arafat Rahman",
+      "team": "Executive members",
+      "photo": "arafat-rahman"
+    },
+    {
+      "id": "gopal-roy",
+      "name": "Gopal Roy",
+      "team": "Executive members",
+      "photo": "gopal-roy"
+    },
+    {
+      "id": "irham-dipra",
+      "name": "Irham Dipra",
+      "team": "Executive members",
+      "photo": "irham-dipra"
+    },
+    {
+      "id": "solaiman-seyam",
+      "name": "Solaiman Seyam",
+      "team": "Associate executive members",
+      "photo": "solaiman-seyam"
+    },
+    {
+      "id": "shuvodip-das",
+      "name": "Shuvodip Das",
+      "team": "Associate executive members",
+      "photo": "shuvodip-das"
+    },
+    {
+      "id": "zannatun-nayeem-ohee",
+      "name": "Zannatun Nayeem Ohee",
+      "team": "Associate executive members",
+      "photo": "zannatun-nayeem-ohee"
+    },
+    {
+      "id": "mashruf-alam",
+      "name": "Mashruf Alam",
+      "team": "Associate executive members",
+      "photo": "mashruf-alam"
+    },
+    {
+      "id": "kazi-fahin-abraz-abir",
+      "name": "Kazi Fahin Abraz Abir",
+      "team": "Affiliate members",
+      "photo": "kazi-fahin-abraz-abir"
+    },
+    {
+      "id": "zarif-mahir",
+      "name": "Zarif Mahir",
+      "team": "Affiliate members",
+      "photo": "zarif-mahir"
+    },
+    {
+      "id": "turjjo-paul",
+      "name": "Turjjo Paul",
+      "team": "Affiliate members",
+      "photo": "turjjo-paul"
+    },
+    {
+      "id": "nafis-iqbal",
+      "name": "Nafis Iqbal",
+      "team": "Affiliate members",
+      "photo": "nafis-iqbal"
+    },
+    {
+      "id": "rafsan-rahman",
+      "name": "Rafsan Rahman",
+      "team": "Affiliate members",
+      "photo": "rafsan-rahman"
+    },
+    {
+      "id": "sayeeb-rahman",
+      "name": "Sayeeb Rahman",
+      "team": "Affiliate members",
+      "photo": "sayeeb-rahman"
+    },
+    {
+      "id": "shafnan-wasif",
+      "name": "Shafnan Wasif",
+      "team": "Affiliate members",
+      "photo": "shafnan-wasif"
+    },
+    {
+      "id": "sumaiya-sultana-labiba",
+      "name": "Sumaiya Sultana Labiba",
+      "team": "Affiliate members",
+      "photo": "sumaiya-sultana-labiba"
+    },
+    {
+      "id": "ramisa-musarrat-sujana",
+      "name": "Ramisa Musarrat Sujana",
+      "team": "Affiliate members",
+      "photo": "ramisa-musarrat-sujana"
+    },
+    {
+      "id": "sadman-zaman",
+      "name": "Sadman Zaman",
+      "team": "Affiliate members",
+      "photo": "sadman-zaman"
+    },
+    {
+      "id": "ahammad-shawki",
+      "name": "Ahammad Shawki",
+      "team": "Affiliate members",
+      "photo": "ahammad-shawki"
+    },
+    {
+      "id": "fahim-muhtamim",
+      "name": "Fahim Muhtamim",
+      "team": "Affiliate members",
+      "photo": "fahim-muhtamim"
+    },
+    {
+      "id": "farhan-anjum",
+      "name": "Farhan Anjum",
+      "team": "Affiliate members",
+      "photo": "farhan-anjum"
+    },
+    {
+      "id": "fatin-nehal-zubaeer",
+      "name": "Fatin Nehal Zubaeer",
+      "team": "Affiliate members",
+      "photo": "fatin-nehal-zubaeer"
+    },
+    {
+      "id": "jahin-hasan-sneha",
+      "name": "Jahin Hasan Sneha",
+      "team": "Affiliate members",
+      "photo": "jahin-hasan-sneha"
+    },
+    {
+      "id": "lamia-buruz",
+      "name": "Lamia Buruz",
+      "team": "Affiliate members",
+      "photo": "lamia-buruz"
+    },
+    {
+      "id": "mahdiat-tarannum",
+      "name": "Mahdiat Tarannum",
+      "team": "Affiliate members",
+      "photo": "mahdiat-tarannum"
+    },
+    {
+      "id": "nusaiba-nehleen-bhuiyan",
+      "name": "Nusaiba Nehleen Bhuiyan",
+      "team": "Affiliate members",
+      "photo": "nusaiba-nehleen-bhuiyan"
+    },
+    {
+      "id": "niloy-das",
+      "name": "Niloy Das",
+      "team": "Affiliate members",
+      "photo": "niloy-das"
+    },
+    {
+      "id": "protik-roy",
+      "name": "Protik Roy",
+      "team": "Affiliate members",
+      "photo": "protik-roy"
+    },
+    {
+      "id": "joyshree-mukharjee-joya",
+      "name": "Joyshree Mukharjee Joya",
+      "team": "Affiliate members",
+      "photo": "joyshree-mukharjee-joya"
+    },
+    {
+      "id": "nawshin-jamin",
+      "name": "Nawshin Jamin",
+      "team": "Affiliate members",
+      "photo": "nawshin-jamin"
+    },
+    {
+      "id": "rahat-mohashin-zarif",
+      "name": "Rahat Mohashin Zarif",
+      "team": "Affiliate members",
+      "photo": "rahat-mohashin-zarif"
+    },
+    {
+      "id": "aditya-roy",
+      "name": "Aditya Roy",
+      "team": "Affiliate members",
+      "photo": "aditya-roy"
+    },
+    {
+      "id": "fariha-forhad",
+      "name": "Fariha Forhad",
+      "team": "Affiliate members",
+      "photo": "fariha-forhad"
+    },
+    {
+      "id": "khandoker-naeemul-haque",
+      "name": "Khandoker Naeemul Haque",
+      "team": "Affiliate members",
+      "photo": "khandoker-naeemul-haque"
+    },
+    {
+      "id": "abu-ubida-wadi",
+      "name": "Abu Ubida Wadi",
+      "team": "Affiliate members",
+      "photo": "abu-ubida-wadi"
+    },
+    {
+      "id": "sanonda-deb",
+      "name": "Sanonda Deb",
+      "team": "Affiliate members",
+      "photo": "sanonda-deb"
+    }
+  ],
+  "pastLeaders": [
+    {
+      "term": "2025",
+      "chair": "Abid Hasan Khondaker",
+      "secretary": "Sakif Naieb Raiyan",
+      "treasurer": "Mostafa Rifat Tazwar"
+    },
+    {
+      "term": "2024",
+      "chair": "Shahriar Raj",
+      "secretary": "Abid Hasan Khondaker",
+      "treasurer": "Md Tanvir Hassan"
+    },
+    {
+      "term": "2023",
+      "chair": "Fabiha Tasneem",
+      "secretary": "Shahriar Raj",
+      "treasurer": "Riad Ahmed Anonto"
+    },
+    {
+      "term": "2022–23",
+      "chair": "Rasman Mubtasim Swargo",
+      "secretary": "Fabiha Tasneem",
+      "treasurer": "Tanjeem Azwad Zaman"
+    },
+    {
+      "term": "2021–22",
+      "chair": "Adiba Shaira",
+      "secretary": "Tasnim Rahman",
+      "treasurer": "Md. Hasibul Husain Hisham"
+    },
+    {
+      "term": "2019–20",
+      "chair": "Kazi Sajeed Mehrab",
+      "secretary": "Adiba Shaira",
+      "treasurer": "Tasnim Rahman"
+    }
+  ]
+}

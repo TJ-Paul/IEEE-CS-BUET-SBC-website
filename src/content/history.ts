@@ -1,5 +1,7 @@
+import type { Lang } from "@/data/events";
+
 /** Dates checked against the sources below. */
-export const history = [
+const english = [
   { year: "1946", text: "Engineers in the United States form the committee on large-scale computing that grows into the IEEE Computer Society.",
     note: "It begins inside the American Institute of Electrical Engineers. The institute becomes part of the new IEEE in 1963, and the group takes the name Computer Society in 1971.",
     photo: { src: "/photos/history/1946.webp", alt: "A soldier sets switches on the ENIAC, a computer that fills the room", caption: "ENIAC, one of the first electronic computers, Philadelphia, 1946", position: "38% 50%" } },
@@ -22,6 +24,34 @@ export const history = [
     note: "We run or help run 13 events that year, from a deep learning contest to workshops on Kaggle and game development.",
     photo: { src: "/photos/award-handover.webp", alt: "Four people on stage with the award certificate, also shown on the screen behind them", caption: "The award certificate is handed over, January 2023", position: "50% 62%" } },
 ];
+/** The same entries in Bangla, in the same order. */
+const bangla: { year: string; text: string; note: string; alt: string; caption: string }[] = [
+  { year: "১৯৪৬", text: "যুক্তরাষ্ট্রের প্রকৌশলীরা বড় আকারের গণনাযন্ত্র নিয়ে একটি কমিটি গড়েন। এটিই পরে হয় IEEE কম্পিউটার সোসাইটি।",
+    note: "শুরুটা আমেরিকান ইনস্টিটিউট অব ইলেকট্রিক্যাল ইঞ্জিনিয়ার্সের ভেতরে। ১৯৬৩ সালে প্রতিষ্ঠানটি নতুন IEEE এর অংশ হয়, আর ১৯৭১ সালে দলটি নাম নেয় কম্পিউটার সোসাইটি।",
+    alt: "একজন সৈনিক ঘরজোড়া কম্পিউটার ENIAC এর সুইচ ঠিক করছেন", caption: "প্রথম দিকের ইলেকট্রনিক কম্পিউটার ENIAC, ফিলাডেলফিয়া, ১৯৪৬" },
+  { year: "১৯৬৪", text: "দেশের প্রথম কম্পিউটার IBM 1620 বসানো হয় ঢাকার পরমাণু শক্তি কেন্দ্রে।",
+    note: "গবেষকেরা দীর্ঘ গাণিতিক হিসাবে এটি ব্যবহার করতেন। যন্ত্রটি এখন ঢাকার জাতীয় বিজ্ঞান ও প্রযুক্তি জাদুঘরে আছে।",
+    alt: "IBM 1620 এর কনসোলে কাজ করছেন দুজন", caption: "একই মডেলের কম্পিউটার IBM 1620, ইউএস নেভাল একাডেমি, ১৯৬৩" },
+  { year: "১৯৭৯", text: "বুয়েটে IBM 370 ও IBM 4331 মেইনফ্রেম বসে, চালু হয় কম্পিউটার সেন্টার।",
+    note: "দুটিই আসে সেপ্টেম্বরে। মেইনফ্রেম হলো বড় একটি কেন্দ্রীয় কম্পিউটার, যা অনেকে একসঙ্গে ব্যবহার করেন।",
+    alt: "মেশিন রুমে IBM 370 এর কনসোলে একজন অপারেটর", caption: "IBM 370, ইউনিভার্সিতে লাভাল, কানাডা, ১৯৭২" },
+  { year: "১৯৮৪", text: "বুয়েটে প্রতিষ্ঠিত হয় বাংলাদেশের প্রথম কম্পিউটার বিজ্ঞান ও প্রকৌশল বিভাগ।",
+    note: "শুরুতে শুধু স্নাতকোত্তর পড়ানো হতো। ১৯৮৬ সালে ৩০ জন শিক্ষার্থী নিয়ে স্নাতক কার্যক্রম শুরু হয়। এখন বছরে ভর্তি হন ১৮০ জন।",
+    alt: "বুয়েটের একটি ফটক, পেছনে গাছ ও ক্যাম্পাসের ভবন", caption: "বুয়েট ক্যাম্পাসের একটি ফটক, ২০০৬" },
+  { year: "১৯৯৪", text: "প্রতিষ্ঠিত হয় IEEE বুয়েট স্টুডেন্ট ব্রাঞ্চ, IEEE বাংলাদেশ সেকশনের প্রথম স্টুডেন্ট ব্রাঞ্চ।",
+    note: "প্রতিষ্ঠার দিনটি ১৯ নভেম্বর। পরে এর ভেতরেই গড়ে ওঠে আমাদের চ্যাপ্টার।",
+    alt: "বুয়েট ক্যাম্পাসের গাছপালা, মাঠ ও লাল ভবন, পেছনে ঢাকা", caption: "ইসিই ভবন থেকে বুয়েট ক্যাম্পাস, ২০২৫" },
+  { year: "২০১৯", text: "১৫ জুলাই যাত্রা শুরু করে বুয়েটের IEEE কম্পিউটার সোসাইটি চ্যাপ্টার। আগস্টে হয় প্রথম কর্মশালা, জ্যাঙ্গো নিয়ে।",
+    note: "২৯ জুলাই প্রতিষ্ঠাকালীন কমিটির পরিচয় দেওয়া হয়, উপদেষ্টা ছিলেন ড. এম. সোহেল রহমান। আইএসি সেমিনার রুমে কর্মশালাটি চলে চার ঘণ্টা।",
+    alt: "জ্যাঙ্গো কর্মশালায় ল্যাপটপে কোড লিখছেন অংশগ্রহণকারীরা", caption: "আমাদের প্রথম কর্মশালা, জ্যাঙ্গো, ৩১ আগস্ট ২০১৯" },
+  { year: "২০২২", text: "IEEE কম্পিউটার সোসাইটি বাংলাদেশ চ্যাপ্টার আমাদের সেরা CS স্টুডেন্ট ব্রাঞ্চ চ্যাপ্টার ঘোষণা করে।",
+    note: "সে বছর আমরা ১৩টি অনুষ্ঠান আয়োজন বা সহ-আয়োজন করি, ডিপ লার্নিং প্রতিযোগিতা থেকে ক্যাগল ও গেম বানানোর কর্মশালা পর্যন্ত।",
+    alt: "মঞ্চে পুরস্কারের সনদ হাতে চারজন, পেছনের পর্দায়ও সনদটি", caption: "পুরস্কারের সনদ হস্তান্তর, জানুয়ারি ২০২৩" },
+];
+export const history: Record<Lang, typeof english> = {
+  en: english,
+  bn: english.map((h, i) => ({ year: bangla[i].year, text: bangla[i].text, note: bangla[i].note, photo: { ...h.photo, alt: bangla[i].alt, caption: bangla[i].caption } })),
+};
 export const sources = [
   { label: "IEEE Computer Society history", href: "https://www.computer.org/about/cs-history" },
   { label: "Banglapedia, “Computer”", href: "https://en.banglapedia.org/index.php/Computer" },
