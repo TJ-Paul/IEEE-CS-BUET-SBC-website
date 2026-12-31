@@ -1,6 +1,8 @@
 "use client";
 
-import { type FormEvent, type ReactNode, startTransition, useEffect, useRef, useState, ViewTransition } from "react";
+import { type FormEvent, type ReactNode, startTransition, useEffect, useId, useRef, useState, ViewTransition } from "react";
+import { flushSync } from "react-dom";
+import { useRouter } from "next/navigation";
 import { asset } from "@/content/asset";
 import { type EventPhoto, photoSrc } from "@/data/events";
 import { portrait } from "@/data/people";
@@ -43,13 +45,27 @@ export const Tick = ({ label, name, on, hint, id = name }: { label: string; name
 
 /** Says how saving went, and warns before unsaved changes are left behind. */
 export function Form({ save, button, children, clear }: { save: (form: FormData) => Outcome; button: string; children: ReactNode; /** Empties the form once saved. */ clear?: boolean }) {
-  const [result, setResult] = useState<Outcome>(), [changed, setChanged] = useState(false);
+  const [result, setResult] = useState<Outcome>(), [changed, setChanged] = useState(false), title = useId();
+  const router = useRouter(), ask = useRef<HTMLDialogElement>(null), leave = useRef(() => {});
   useEffect(() => {
     if (!changed) return;
     const warn = (e: BeforeUnloadEvent) => e.preventDefault();
+    const stop = (e: Event, go: () => void) => { e.preventDefault(); e.stopPropagation(); leave.current = go; ask.current!.showModal(); };
+    // Links inside the site do not load a new page, so the browser's own warning never shows for them
+    const click = (e: MouseEvent) => {
+      const a = (e.target as Element).closest?.("a");
+      if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target || a.origin !== location.origin || a.pathname + a.search === location.pathname + location.search) return;
+      const base = asset("/").replace(/\/$/, ""), to = a.pathname.slice(base.length) + a.search + a.hash;
+      stop(e, () => router.push(to));
+    };
+    // The Back button, in browsers that let a page ask first
+    const way = (window as unknown as { navigation?: EventTarget }).navigation;
+    const step = (e: Event) => { const n = e as Event & { navigationType: string; destination: { key: string } }; if (n.navigationType === "traverse" && n.cancelable) stop(n, () => history.back()); };
     addEventListener("beforeunload", warn);
-    return () => removeEventListener("beforeunload", warn);
-  }, [changed]);
+    document.addEventListener("click", click, true);
+    way?.addEventListener("navigate", step);
+    return () => { removeEventListener("beforeunload", warn); document.removeEventListener("click", click, true); way?.removeEventListener("navigate", step); };
+  }, [changed, router]);
   const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const r = save(new FormData(e.currentTarget));
@@ -66,6 +82,14 @@ export function Form({ save, button, children, clear }: { save: (form: FormData)
         <p role="status">{!changed && result?.saved && <span className="saved">{result.saved}</span>}</p>
         <p role="alert">{result?.error && <span className="field__error">{result.error}</span>}</p>
       </div>
+      <dialog ref={ask} className="unsaved" aria-labelledby={title} onClick={(e) => { if (e.target === e.currentTarget) ask.current!.close(); }}>
+        <h2 id={title}>Leave without saving?</h2>
+        <p>Your changes on this screen will be lost.</p>
+        <div className="actions">
+          <button type="button" className="btn btn--blue" autoFocus onClick={() => ask.current!.close()}>Keep editing</button>
+          <button type="button" className="btn btn--line" onClick={() => { flushSync(() => setChanged(false)); ask.current!.close(); leave.current(); }}>Leave</button>
+        </div>
+      </dialog>
     </form>
   );
 }
@@ -83,10 +107,10 @@ export function Ask({ label, question, yes = "Delete", no = "Keep", calm, run }:
 }
 
 /** Up and down buttons for the order people are shown in. */
-export const Move = ({ name, run }: { name: string; run: (by: -1 | 1) => void }) => (
+export const Move = ({ name, first, last, run }: { name: string; first: boolean; last: boolean; run: (by: -1 | 1) => void }) => (
   <span className="move">
-    <button type="button" aria-label={`Move ${name} up`} onClick={() => startTransition(() => run(-1))}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 12 5-5 5 5" /></svg></button>
-    <button type="button" aria-label={`Move ${name} down`} onClick={() => startTransition(() => run(1))}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5" /></svg></button>
+    <button type="button" disabled={first} aria-label={`Move ${name} up`} onClick={() => startTransition(() => run(-1))}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 12 5-5 5 5" /></svg></button>
+    <button type="button" disabled={last} aria-label={`Move ${name} down`} onClick={() => startTransition(() => run(1))}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5" /></svg></button>
   </span>
 );
 

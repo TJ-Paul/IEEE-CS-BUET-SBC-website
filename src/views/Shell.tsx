@@ -36,7 +36,7 @@ export function Shell({ lang, children }: { lang: Lang; children: React.ReactNod
         <a className="skip" href="#main">{words[lang].skip}</a>
         <SiteHeader lang={lang} />
         <main id="main" tabIndex={-1}>{children}</main>
-        <SiteFooter lang={lang} />
+        <SiteFooter lang={lang} year={new Date().getFullYear()} />
         <Arrivals />
         <Glide />
         <PhoneMotion />

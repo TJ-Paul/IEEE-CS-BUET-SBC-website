@@ -2,6 +2,7 @@
 
 import { EventBrowser } from "@/components/EventBrowser";
 import { EventTable } from "@/components/EventTable";
+import { Glance } from "@/components/Glance";
 import { Onward } from "@/components/Onward";
 import { PageHeader } from "@/components/PageHeader";
 import { PhotoWall } from "@/components/PhotoWall";
@@ -11,7 +12,7 @@ import { useEvents } from "@/data/demo";
 import { type ChapterEvent, digits, eventHref, type Lang, photoSrc } from "@/data/events";
 
 export function Events({ lang, built, today }: { lang: Lang; built: ChapterEvent[]; today: string }) {
-  const t = words[lang], { past, upcoming } = useEvents(built, today);
+  const t = words[lang], { events, past, upcoming, today: now } = useEvents(built, today);
   // The twelve latest events with photographs: three for each column of the wall
   const wall = past.filter((e) => e.photos).slice(0, 12).map((e) => ({ href: eventHref(e), title: e.title, src: photoSrc(e.slug, e.photos![0].id, true) }));
   return (
@@ -31,8 +32,10 @@ export function Events({ lang, built, today }: { lang: Lang; built: ChapterEvent
           </div>
         </section>
       )}
-      <EventBrowser events={past} lang={lang} />
+      {/* The bar of years stays in reach only as long as this list */}
+      <div><EventBrowser events={past} lang={lang} /></div>
       <section className="section section--tint" id="updates"><div className="wrap split"><div><h2>{t.updates.title}</h2><p className="lead">{t.updates.text}</p></div><Updates lang={lang} place="events" /></div></section>
+      <Glance events={events} today={now} lang={lang} />
       <Onward href={to(lang, "/membership")} title={t.join} photo="/photos/events/club-fair-2026/02.webp">{t.joinEvents}</Onward>
     </>
   );

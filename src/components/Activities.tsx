@@ -31,8 +31,8 @@ export function Activities({ lang }: { lang: Lang }) {
   useEffect(() => {
     const phone = matchMedia("(max-width: 900px)");
     const read = () => {
-      if (phone.matches) return;
-      const { top, height } = root.current!.getBoundingClientRect();
+      if (phone.matches || !root.current) return;
+      const { top, height } = root.current.getBoundingClientRect();
       const t = (innerHeight * 0.62 - top) / height;
       setNow(Math.max(0, Math.min(pictures.length - 1, Math.floor(t * pictures.length))));
     };

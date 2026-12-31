@@ -24,7 +24,7 @@ const opened = new Set<string>();
 function YearTable({ events, year, lang, whole }: { events: ChapterEvent[]; year: string; lang: Lang; whole: boolean }) {
   const [open, setOpen] = useState(() => opened.has(year));
   const rest = useRef<HTMLDivElement>(null);
-  if (whole || events.length <= 12) return <EventTable events={events} lang={lang} />;
+  if (whole || events.length <= 8) return <EventTable events={events} lang={lang} />;
   const show = () => {
     opened.add(year);
     setOpen(true);
@@ -32,9 +32,9 @@ function YearTable({ events, year, lang, whole }: { events: ChapterEvent[]; year
   };
   return (
     <div className="long">
-      <EventTable events={events.slice(0, 8)} lang={lang} />
-      <div className="fold" data-open={open || undefined} inert={!open} ref={rest}><div><EventTable events={events.slice(8)} lang={lang} /></div></div>
-      <div className="fold" data-open={!open || undefined} inert={open}><div><button type="button" className="btn btn--line" aria-expanded={open} onClick={show}>{words[lang].moreOf(digits(events.length - 8, lang), digits(year, lang))}</button></div></div>
+      <EventTable events={events.slice(0, 5)} lang={lang} />
+      <div className="fold" data-open={open || undefined} inert={!open} ref={rest}><div><EventTable events={events.slice(5)} lang={lang} /></div></div>
+      <div className="fold" data-open={!open || undefined} inert={open}><div><button type="button" className="btn btn--line" aria-expanded={open} onClick={show}>{words[lang].moreOf(digits(events.length - 5, lang), digits(year, lang))}</button></div></div>
     </div>
   );
 }
@@ -44,16 +44,19 @@ export function EventBrowser({ events, lang = "en" }: { events: ChapterEvent[]; 
   const t = words[lang];
   const [choice, setChoice] = useState<Choice>({ q: "" });
   const [text, setText] = useState("");
-  const wait = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const wait = useRef<ReturnType<typeof setTimeout>>(undefined), latest = useRef(choice);
   const row = useRef<HTMLUListElement>(null);
 
   useEffect(() => {
     const asked = new URLSearchParams(location.search), type = asked.get("type"), q = asked.get("q") ?? "";
     setText(q);
-    setChoice({ kind: kinds.find((k) => slug(k) === type), media: type === "recorded" || undefined, q });
+    setChoice(latest.current = { kind: kinds.find((k) => slug(k) === type), media: type === "recorded" || undefined, q });
     return () => clearTimeout(wait.current);
   }, []);
-  const choose = (next: Choice) => {
+  /** Changes a part of the choice. Whatever was typed a moment ago counts as well. */
+  const choose = (part: Partial<Choice>) => {
+    clearTimeout(wait.current);
+    const next = latest.current = { ...latest.current, q: text.trim(), ...part };
     startTransition(() => setChoice(next));
     const query = new URLSearchParams();
     if (next.kind || next.media) query.set("type", next.kind ? slug(next.kind) : "recorded");
@@ -63,7 +66,7 @@ export function EventBrowser({ events, lang = "en" }: { events: ChapterEvent[]; 
   const type = (value: string) => {
     setText(value);
     clearTimeout(wait.current);
-    wait.current = setTimeout(() => choose({ ...choice, q: value.trim() }), 220);
+    wait.current = setTimeout(() => choose({ q: value.trim() }), 220);
   };
 
   const { kind, media, q } = choice;
@@ -76,7 +79,7 @@ export function EventBrowser({ events, lang = "en" }: { events: ChapterEvent[]; 
   const found = asked.filter((e) => (!kind || e.type === kind) && (!media || hasMedia(e)));
   const years = [...new Set(found.map((e) => e.date.slice(0, 4)))];
   const key = `${kind}-${media}-${q}`;
-  const option = (label: string, count: number, on: boolean, pick: Choice) => (
+  const option = (label: string, count: number, on: boolean, pick: Partial<Choice>) => (
     <li key={label}><button type="button" aria-pressed={on} onClick={() => choose(pick)}>{label} <span>{digits(count, lang)}</span></button></li>
   );
 
@@ -85,17 +88,17 @@ export function EventBrowser({ events, lang = "en" }: { events: ChapterEvent[]; 
       <div className="wrap browse">
         <div className="browse__head">
           <h2>{t.pastEvents}</h2>
-          <form role="search" className="search" onSubmit={(e) => { e.preventDefault(); clearTimeout(wait.current); choose({ ...choice, q: text.trim() }); (e.currentTarget.elements[0] as HTMLElement).blur(); }}>
+          <form role="search" className="search" onSubmit={(e) => { e.preventDefault(); choose({}); (e.currentTarget.elements[0] as HTMLElement).blur(); }}>
             <label htmlFor="event-search">{t.search}</label>
             <input id="event-search" type="search" enterKeyHint="search" autoComplete="off" placeholder={t.searchHint} value={text} onChange={(e) => type(e.target.value)} />
             <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.500" cy="8.500" r="5.500" /><path d="m13 13 5 5" /></svg>
-            <button type="button" aria-label={t.clear} data-shown={text ? "" : undefined} tabIndex={text ? 0 : -1} onClick={(e) => { clearTimeout(wait.current); setText(""); choose({ ...choice, q: "" }); (e.currentTarget.form!.elements[0] as HTMLElement).focus(); }}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" /></svg></button>
+            <button type="button" aria-label={t.clear} data-shown={text ? "" : undefined} tabIndex={text ? 0 : -1} onClick={(e) => { setText(""); choose({ q: "" }); (e.currentTarget.form!.elements[0] as HTMLElement).focus(); }}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" /></svg></button>
           </form>
         </div>
         <ul className="kinds" ref={row} aria-label={t.show}>
-          {option(t.all, asked.length, !kind && !media, { q })}
-          {kinds.map((k) => option(t.kinds[k], asked.filter((e) => e.type === k).length, kind === k, { kind: k, q }))}
-          {events.some(hasMedia) && option(t.withMedia, asked.filter(hasMedia).length, Boolean(media), { media: true, q })}
+          {option(t.all, asked.length, !kind && !media, { kind: undefined, media: undefined })}
+          {kinds.map((k) => option(t.kinds[k], asked.filter((e) => e.type === k).length, kind === k, { kind: k, media: undefined }))}
+          {events.some(hasMedia) && option(t.withMedia, asked.filter(hasMedia).length, Boolean(media), { kind: undefined, media: true })}
         </ul>
         <p className="unseen" role="status">{(kind || media || q) && (found.length === 1 ? t.foundOne : t.found(digits(found.length, lang)))}</p>
       </div>
@@ -117,7 +120,7 @@ export function EventBrowser({ events, lang = "en" }: { events: ChapterEvent[]; 
         {!found.length && (
           <div className="wrap empty">
             <p>{q ? t.none(q) : t.noneKind}</p>
-            {q && <button type="button" className="btn btn--line" onClick={() => { setText(""); choose({ q: "" }); }}>{t.clear}</button>}
+            {q && <button type="button" className="btn btn--line" onClick={() => { setText(""); choose({ kind: undefined, media: undefined, q: "" }); }}>{t.clear}</button>}
           </div>
         )}
       </div></ViewTransition>

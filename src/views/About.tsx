@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { History } from "@/components/History";
+import { HistorySwipe } from "@/components/HistorySwipe";
 import { Honours } from "@/components/Honours";
 import { JumpNav } from "@/components/JumpNav";
 import { Lineage } from "@/components/Lineage";
@@ -40,7 +41,7 @@ export function About({ lang }: { lang: Lang }) {
           ))}</ul>
         </div>
       </section>
-      <div id="history"><History lang={lang} /></div>
+      <div id="history"><History lang={lang} /><HistorySwipe lang={lang} /></div>
       <section className="section" id="recognition">
         <div className="wrap split">
           <div>
@@ -64,9 +65,9 @@ export function About({ lang }: { lang: Lang }) {
         <div className="wrap split">
           <div>
             <h2>{t.workedWith}</h2>
-            <p className="partners__more"><Link className="btn btn--line" href="/partners">{t.forCompanies}</Link></p>
+            <p className="partners__more"><Link className="btn btn--line" href={to(lang, "/partners")}>{t.forCompanies}</Link></p>
           </div>
-          <ul className="plain">{t.partners.map((p) => <li key={p.group}><h3>{p.group}</h3><p>{p.names}</p></li>)}</ul>
+          <ul className="plain">{t.partners.map((p) => <li key={p.group}><h3>{p.group}</h3><p>{p.few}</p></li>)}</ul>
         </div>
       </section>
       <section className="wrap sources"><h2>{t.sources}</h2><ul lang="en">{sources.map((s) => <li key={s.href}><a href={s.href}>{s.label}</a></li>)}</ul></section>

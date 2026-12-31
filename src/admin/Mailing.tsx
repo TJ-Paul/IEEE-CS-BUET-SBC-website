@@ -29,7 +29,7 @@ export function Mailing() {
   };
   return (
     <Desk title="Email updates">
-      <p>Visitors join the list from the foot of every page. Nobody needs an account.</p>
+      <p>Visitors join the list on the events page. Nobody needs an account.</p>
       <section><h2>Write an update</h2>
         <div className="mailing">
           <div className="form">

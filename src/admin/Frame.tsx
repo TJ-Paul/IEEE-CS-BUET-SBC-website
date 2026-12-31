@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { createContext, type ReactNode, Suspense, useContext, useEffect, useRef, useState } from "react";
-import { demoLogin, signIn, signOut, startOver, useEntries, useSignedIn } from "@/data/demo";
+import { demoLogin, signIn, signOut, startOver, useEntries, useRound, useSignedIn } from "@/data/demo";
 import type { ChapterEvent } from "@/data/events";
 import type { Chapter, People } from "@/data/people";
 import { Ask } from "./kit";
@@ -60,14 +60,14 @@ function Top() {
 }
 
 export function Frame({ built, children }: { built: Built; children: ReactNode }) {
-  const signedIn = useSignedIn();
+  const signedIn = useSignedIn(), round = useRound();
   if (signedIn === null) return <noscript>The dashboard needs JavaScript.</noscript>;
   if (!signedIn) return <Door />;
   return (
     <Site value={built}>
       <Top />
       <div className="admin-demo"><div className="admin-wrap"><p>Demo: every change stays in this browser. Look at the site to see it there.</p><Ask label="Start over" question="Undo every change?" yes="Undo all" no="Keep them" run={startOver} /></div></div>
-      <Suspense>{children}</Suspense>
+      <Suspense key={round}>{children}</Suspense>
     </Site>
   );
 }

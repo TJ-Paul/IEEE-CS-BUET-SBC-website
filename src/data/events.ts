@@ -45,7 +45,15 @@ export type ChapterEvent = {
 export const photoSrc = (slug: string, id: string, small = false) => id.startsWith("data:") ? id : `/photos/events/${slug}/${id}${small ? "-s" : ""}.webp`;
 
 export const dhakaToday = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Dhaka" }).format(new Date());
-export const isAhead = (e: ChapterEvent, today = dhakaToday()) => e.date >= today;
+/** "2026-12-31T14:30", the time in Dhaka. */
+export const dhakaNow = () => new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Dhaka", dateStyle: "short", timeStyle: "short" }).format(new Date()).replace(" ", "T");
+/** Until it ends, or for the whole of its day when no ending time is known. `now` is a date, with or without a time. */
+export const isAhead = (e: ChapterEvent, now = dhakaNow()) => {
+  const day = now.slice(0, 10);
+  // One that ends after midnight lasts the whole day
+  if (e.date !== day || !e.end || e.end <= (e.start ?? "")) return e.date >= day;
+  return now.slice(11) < e.end;
+};
 
 /** Events with more to show than their line in the list get a page of their own. */
 export const hasPage = (e: ChapterEvent) => Boolean(e.paged || e.details || e.speakers || e.results || e.links || e.slides || e.recording || e.photos || e.poster || e.registration) || isAhead(e);

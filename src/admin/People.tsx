@@ -24,12 +24,12 @@ export function PeopleList() {
         const people = all.people.filter((p) => p.team === t.name);
         return (
           <section key={t.name}><h2>{t.name}</h2>
-            {people.length ? <ul className="rows rows--people">{people.map((p) => (
+            {people.length ? <ul className="rows rows--people">{people.map((p, i) => (
               <li key={p.id}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 {p.photo ? <img src={asset(portrait(p.photo))} alt="" width={48} height={60} loading="lazy" /> : <span className="rows__none" />}
                 <div><Link href={`/admin/people/edit?id=${p.id}`}>{p.name}</Link>{p.role && <p>{p.role}</p>}</div>
-                <Move name={p.name} run={(by) => move(p.id, by)} />
+                <Move name={p.name} first={i === 0} last={i === people.length - 1} run={(by) => move(p.id, by)} />
               </li>
             ))}</ul> : <p>Nobody yet.</p>}
           </section>

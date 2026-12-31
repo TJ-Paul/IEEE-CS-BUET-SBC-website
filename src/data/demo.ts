@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import samples from "../../content/demo.json";
-import { type ChapterEvent, dhakaToday, isAhead, type Lang } from "./events";
+import { type ChapterEvent, dhakaNow, isAhead, type Lang } from "./events";
 import type { FormKind } from "./forms";
 import type { Chapter, People } from "./people";
 
@@ -87,12 +87,16 @@ export function signOut() { try { localStorage.removeItem(DOOR); } catch { /* No
 export const useSignedIn = () => useSyncExternalStore<boolean | null>(watch, () => (door ??= look(DOOR) === "1"), () => null);
 
 /** Puts back what the demo started with. */
-export function startOver() { try { localStorage.removeItem(DATA); } catch { /* Nothing was kept */ } kept = {}; tell(); }
+export function startOver() { try { localStorage.removeItem(DATA); } catch { /* Nothing was kept */ } kept = {}; round += 1; tell(); }
+let round = 0;
+/** Counts how often the demo was started over, so that open forms can be filled afresh. */
+export const useRound = () => useSyncExternalStore(watch, () => round, () => 0);
 
 /* Reading. Until the page has started, everything is as it was when the site was built. */
 const nothing: Kept = {};
 const useKept = () => useSyncExternalStore(watch, now, () => nothing);
-export const useToday = (built: string) => useSyncExternalStore(() => () => {}, dhakaToday, () => built);
+/** The date and time in Dhaka, or the date the site was built until the page has started. */
+export const useToday = (built: string) => useSyncExternalStore(() => () => {}, dhakaNow, () => built);
 
 const newestFirst = (a: ChapterEvent, b: ChapterEvent) => b.date.localeCompare(a.date);
 /** Every event with this browser's changes, newest first, drafts included. */
@@ -116,7 +120,7 @@ export const usePeople = (built: People) => useKept().people ?? built;
 /** `openNow` is false once the closing date has passed. */
 export function useChapter(built: Chapter, builtOn: string) {
   const today = useToday(builtOn), chapter = useKept().chapter ?? built, { open, closes } = chapter.applications;
-  return { ...chapter, openNow: open && (!closes || closes >= today) };
+  return { ...chapter, openNow: open && (!closes || closes >= today.slice(0, 10)) };
 }
 const newest = <T extends { created: number }>(list: T[]) => [...list].sort((a, b) => b.created - a.created);
 export const useEntries = (kind: FormKind) => { useKept(); return newest(table("entries").filter((e) => e.kind === kind)); };

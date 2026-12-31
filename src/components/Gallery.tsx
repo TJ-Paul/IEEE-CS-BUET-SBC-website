@@ -1,6 +1,6 @@
 "use client";
 
-import { type CSSProperties, useRef, useState } from "react";
+import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { asset } from "@/content/asset";
 import { type EventPhoto, photoSrc } from "@/data/events";
@@ -12,7 +12,7 @@ export function Gallery({ slug, photos }: { slug: string; photos: EventPhoto[] }
   const track = useRef<HTMLDivElement>(null);
   const show = (i: number, behavior: ScrollBehavior) => track.current!.scrollTo({ left: i * track.current!.clientWidth, behavior });
   const list = useRef<HTMLUListElement>(null);
-  const closing = useRef(false);
+  const closing = useRef(false), leaving = useRef(false);
   const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /** Moves the large photograph from (or to) its place in the page, while the dark behind it comes up (or clears). */
@@ -35,13 +35,17 @@ export function Gallery({ slug, photos }: { slug: string; photos: EventPhoto[] }
   const open = (i: number) => {
     if (closing.current) return;
     flushSync(() => setAt(i));
+    // A step of its own in the browser's history, so Back closes the photograph. The page stays where it is on the way back
+    history.scrollRestoration = "manual";
+    history.pushState({ photograph: true }, "");
     dialog.current!.showModal();
     show(i, "instant");
     if (!still()) grow(i, false).then((clear) => clear());
   };
-  const close = async () => {
-    if (closing.current) return;
-    if (still()) return dialog.current!.close();
+  const shut = useRef(async () => {});
+  shut.current = async () => {
+    if (closing.current || !dialog.current?.open) return;
+    if (still()) return dialog.current.close();
     closing.current = true;
     list.current!.children[at].scrollIntoView({ block: "nearest", behavior: "instant" });
     const clear = await grow(at, true);
@@ -49,6 +53,13 @@ export function Gallery({ slug, photos }: { slug: string; photos: EventPhoto[] }
     clear();
     closing.current = false;
   };
+  /** Closing is always the step back that opening added, once however often it is asked for. */
+  const close = () => { if (!leaving.current && !closing.current) { leaving.current = true; history.back(); } };
+  useEffect(() => {
+    const back = () => { leaving.current = false; if (dialog.current?.open) { history.scrollRestoration = "auto"; shut.current(); } };
+    addEventListener("popstate", back);
+    return () => removeEventListener("popstate", back);
+  }, []);
   const move = (by: number) => {
     const next = (at + by + photos.length) % photos.length;
     const jump = Math.abs(next - at) > 1;

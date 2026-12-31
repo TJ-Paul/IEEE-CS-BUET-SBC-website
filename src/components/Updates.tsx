@@ -36,7 +36,7 @@ export function Updates({ lang = "en", place, leaving }: { lang?: Lang; /** Tell
       <label htmlFor={id}>{t.label}</label>
       <div className="updates__row">
         <input ref={input} id={id} type="email" inputMode="email" autoComplete="email" enterKeyHint="send" value={email} onChange={(e) => { setEmail(e.target.value); if (error) setError(""); }} aria-invalid={Boolean(error)} aria-describedby={`${error ? `${id}-error ` : ""}${id}-demo`} />
-        <button type="submit" className={`btn ${place === "footer" ? "btn--white" : "btn--blue"}`}>{leaving ? t.leave : t.join}</button>
+        <button type="submit" className="btn btn--blue">{leaving ? t.leave : t.join}</button>
       </div>
       {error && <p className="field__error" id={`${id}-error`}>{error}</p>}
       <p className="updates__demo" id={`${id}-demo`}>{t.demo}</p>

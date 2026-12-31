@@ -24,7 +24,7 @@ export function Membership({ lang, chapter, today }: Props) {
     <>
       <PageHeader title={t.membership} photo={{ src: "/photos/events/club-fair-2026/03.webp", alt: t.membershipAlt, position: "50% 55%" }}
         actions={<>{openNow ? <Link className="btn btn--white" href={to(lang, "/membership/apply")}>{t.applyNow}</Link> : <a className="btn btn--white" href="#how">{t.seeHow}</a>}<a className="btn btn--clear" href={site.facebook}>{t.follow}</a></>}
-      >{t.membershipLead}{openNow ? ` ${t.joinOpen}${applications.sample ? t.sample : ""}` : t.lastRecruited}</PageHeader>
+      >{t.membershipLead}{openNow ? ` ${t.joinOpen}${applications.sample ? t.sample : ""}` : ""}</PageHeader>
       <section className="section">
         <div className="wrap">
           <div className="section__head"><h2>{t.whyJoin}</h2></div>

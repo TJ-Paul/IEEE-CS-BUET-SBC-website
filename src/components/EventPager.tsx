@@ -16,7 +16,7 @@ function Side({ label, built }: { label: string; built: ChapterEvent }) {
 }
 
 /** The events just before and just after one, out of all that have a page. */
-export const EventPager = ({ earlier, later }: { earlier?: ChapterEvent; later?: ChapterEvent }) => (
+export const EventPager = ({ earlier, later }: { earlier?: ChapterEvent; later?: ChapterEvent }) => (earlier || later) && (
   <nav className="wrap pager" aria-label="More events">
     {earlier && <Side label="Earlier" built={earlier} />}
     {later && <Side label="Later" built={later} />}

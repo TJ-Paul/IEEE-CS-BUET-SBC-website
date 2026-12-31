@@ -40,7 +40,7 @@ export function SiteHeader({ lang }: { lang: Lang }) {
       toggle.current?.focus({ preventScroll: true });
     };
     // The open menu fills the screen below the bar, so the page behind it is held still and out of reach
-    const el = bar.current!, wide = matchMedia("(min-width: 1241px)"), close = () => setOpen(false);
+    const el = bar.current!, wide = matchMedia("(min-width: 77.51em)"), close = () => setOpen(false);
     const behind = document.querySelectorAll<HTMLElement>("#main, .footer");
     el.removeAttribute("data-away");
     el.style.setProperty("--menu-top", `${Math.max(el.offsetHeight - scrollY, el.querySelector<HTMLElement>(".masthead")!.offsetHeight)}px`);

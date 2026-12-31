@@ -4,59 +4,61 @@ import { JumpNav } from "@/components/JumpNav";
 import { Onward } from "@/components/Onward";
 import { PageHeader } from "@/components/PageHeader";
 import { Person } from "@/components/Person";
+import { post, to, words } from "@/content/words";
 import { usePeople } from "@/data/demo";
+import { digits, type Lang } from "@/data/events";
 import type { People } from "@/data/people";
 
-const parts = [{ id: "officers", label: "Officers" }, { id: "committees", label: "Committees" }, { id: "members", label: "Members" }, { id: "past-leaders", label: "Past leaders" }];
+const ids = ["officers", "committees", "members", "past-leaders"];
 
-export function Team({ built }: { built: People }) {
-  const { term, teams, people, pastLeaders } = usePeople(built);
-  const of = (kind: string) => teams.filter((t) => t.kind === kind).map((t) => ({ name: t.name, people: people.filter((p) => p.team === t.name) })).filter((t) => t.people.length);
+export function Team({ built, lang }: { built: People; lang: Lang }) {
+  const t = words[lang], { term, teams, people, pastLeaders } = usePeople(built), [officers, committees, members, past] = t.team.parts;
+  const of = (kind: string) => teams.filter((x) => x.kind === kind).map((x) => ({ name: x.name, people: people.filter((p) => p.team === x.name) })).filter((x) => x.people.length);
   return (
     <>
-      <PageHeader title={`Committee ${term}`} photo={{ src: "/photos/events/future-of-ai-in-healthcare/01.webp", alt: "Members and guests after the seminar in October 2026", position: "50% 70%" }}>The students who run the chapter this year.</PageHeader>
-      <JumpNav phoneOnly label="Parts of this page" items={parts} />
+      <PageHeader title={t.team.title(digits(term, lang))} photo={{ src: "/photos/events/future-of-ai-in-healthcare/01.webp", alt: t.team.alt, position: "50% 70%" }}>{t.meetText}</PageHeader>
+      <JumpNav phoneOnly label={t.parts} items={ids.map((id, i) => ({ id, label: t.team.parts[i] }))} />
       <section className="section" id="officers">
         <div className="wrap">
-          <div className="section__head"><h2>Officers</h2></div>
-          <ul className="people">{of("officers").flatMap((t) => t.people).map((p) => <Person key={p.id} person={p} />)}</ul>
+          <div className="section__head"><h2>{officers}</h2></div>
+          <ul className="people">{of("officers").flatMap((x) => x.people).map((p) => <Person key={p.id} person={p} lang={lang} />)}</ul>
         </div>
       </section>
       <section className="section section--tint" id="committees">
         <div className="wrap">
-          <div className="section__head"><h2>Committees</h2></div>
+          <div className="section__head"><h2>{committees}</h2></div>
           <div className="teams">{of("committee").map((c) => (
             <section key={c.name}>
-              <h3>{c.name}</h3>
-              <ul className="people people--row">{c.people.map((p) => <Person key={p.id} person={p} />)}</ul>
+              <h3>{post(c.name, lang)}</h3>
+              <ul className="people people--row">{c.people.map((p) => <Person key={p.id} person={p} lang={lang} />)}</ul>
             </section>
           ))}</div>
         </div>
       </section>
       <section className="section" id="members">
         <div className="wrap">
-          <div className="section__head"><h2>Members</h2></div>
-          <div className="groups">{of("group").map((g) => <section key={g.name}><h3>{g.name}</h3><ul className="people people--small">{g.people.map((p) => <Person key={p.id} person={p} />)}</ul></section>)}</div>
+          <div className="section__head"><h2>{members}</h2></div>
+          <div className="groups">{of("group").map((g) => <section key={g.name}><h3>{post(g.name, lang)}</h3><ul className="people people--small">{g.people.map((p) => <Person key={p.id} person={p} lang={lang} />)}</ul></section>)}</div>
         </div>
       </section>
       <section className="section section--tint" id="past-leaders">
         <div className="wrap">
-          <div className="section__head"><h2>Past leaders</h2></div>
+          <div className="section__head"><h2>{past}</h2></div>
           <table className="table">
-            <thead><tr><th scope="col">Term</th><th scope="col">Chairperson</th><th scope="col">General Secretary</th><th scope="col">Treasurer</th></tr></thead>
+            <thead><tr><th scope="col">{t.team.term}</th><th scope="col">{t.team.chair}</th><th scope="col">{t.team.secretary}</th><th scope="col">{t.team.treasurer}</th></tr></thead>
             <tbody>{pastLeaders.map((p) => (
               <tr key={p.term}>
-                <th scope="row">{p.term}</th>
-                <td data-label="Chairperson">{p.chair}</td>
-                <td data-label="General Secretary">{p.secretary}</td>
-                <td data-label="Treasurer">{p.treasurer}</td>
+                <th scope="row">{digits(p.term, lang)}</th>
+                <td data-label={t.team.chair}>{p.chair}</td>
+                <td data-label={t.team.secretary}>{p.secretary}</td>
+                <td data-label={t.team.treasurer}>{p.treasurer}</td>
               </tr>
             ))}</tbody>
           </table>
-          <p className="table__note">Dr. M. Sohel Rahman, Professor of CSE at BUET, was named as chapter advisor on committees from 2019–20 to 2024.</p>
+          <p className="table__note">{t.team.advisor}</p>
         </div>
       </section>
-      <Onward href="/membership" title="Join the chapter" photo="/photos/events/club-fair-2026/02.webp">See who can apply and how recruitment works.</Onward>
+      <Onward href={to(lang, "/membership")} title={t.join} photo="/photos/events/club-fair-2026/02.webp">{t.seeHow}</Onward>
     </>
   );
 }
