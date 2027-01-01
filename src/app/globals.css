@@ -368,15 +368,15 @@ main:focus { outline: none; }
 .panels a { position: relative; display: block; height: 100%; overflow: hidden; background: var(--navy); color: var(--white); text-decoration: none; }
 .panels__photo { display: contents; }
 .panels a:focus-visible { outline-offset: -3px; }
-.panels img { position: absolute; top: 0; left: 50%; width: calc(var(--w) + 2px); max-width: none; height: 100%; object-fit: cover; translate: var(--x) 0; transition: translate .7s var(--ease); }
+/* The photograph ends above the text, so nobody in a group is hidden behind it */
+.panels img { position: absolute; top: 0; left: 50%; width: calc(var(--w) + 2px); max-width: none; height: 76%; object-fit: cover; object-position: 50% 100%; translate: var(--x) 0; transition: translate .7s var(--ease); }
 .panels li[data-open] img { translate: -50% 0; }
 .panels a::before, .panels a::after { content: ""; position: absolute; z-index: 1; inset: 0; transition: opacity .5s; }
 .panels a::before { background: rgb(0 40 85 / .6); }
-.panels a::after { background: linear-gradient(transparent 48%, rgb(0 28 60 / .92) 88%); opacity: 0; }
+.panels a::after { background: linear-gradient(transparent 52%, var(--navy) 76%); }
 .panels li[data-open] a::before { opacity: 0; }
-.panels li[data-open] a::after { opacity: 1; }
 .panels__side, .panels__text { position: absolute; z-index: 2; bottom: 0; transition: opacity .25s; }
-.panels__side { left: 50%; max-height: 100%; padding-inline: 28px; translate: -50% 0; rotate: 180deg; writing-mode: vertical-rl; font: 500 1.375rem/1.2 var(--serif); }
+.panels__side { left: 50%; max-height: 100%; padding-inline: 28px; translate: -50% 0; rotate: 180deg; writing-mode: vertical-rl; text-orientation: sideways; white-space: nowrap; font: 500 clamp(1.0625rem, .53rem + .94vw, 1.375rem)/1.2 var(--serif); }
 .panels__text { left: 0; display: grid; gap: 8px; width: var(--w); padding: clamp(20px, 2.4vw, 36px); opacity: 0; }
 .panels__text strong { font: 500 clamp(1.625rem, 1.2rem + 1.3vw, 2.5rem)/1.12 var(--serif); letter-spacing: -.015em; text-wrap: balance; }
 .panels__text span:last-child { color: var(--sky); font-weight: 600; }
@@ -741,7 +741,7 @@ html[lang="bn"] .identity span:last-child { font-size: 1.0625rem; }
   .panels { --gap: 14px; --w: min(80cqw, 440px); height: auto; }
   .panels li, .panels li[data-open] { transition: none; }
   .panels a { height: auto; background: none; color: var(--text); }
-  .panels img, .panels li[data-open] img { position: static; width: 100%; height: auto; aspect-ratio: 4 / 3; translate: none; }
+  .panels img, .panels li[data-open] img { position: static; width: 100%; height: auto; aspect-ratio: 3 / 2; translate: none; }
   .panels__photo { display: block; overflow: clip; }
   .panels a::before, .panels a::after, .panels__side { display: none; }
   .panels__text, .panels li[data-open] .panels__text { position: static; width: auto; padding: 16px 0 0; opacity: 1; }
@@ -1027,7 +1027,7 @@ html[lang="bn"] .identity span:last-child { font-size: 1.0625rem; }
 
   /* Swipe row: the middle panel faces the reader and its neighbours turn away */
   .panels li, .panels li[data-open] { --turn: clamp(-1.5, var(--at), 1.5); --far: min(1, max(var(--at), -1 * var(--at))); transform: translate3d(calc(var(--at) * (var(--w) + var(--gap))), 0, 0) perspective(900px) rotateY(calc(var(--turn) * -14deg)) scale(calc(1 - var(--far) * .08)); }
-  .panels img, .panels li[data-open] img { scale: 1.22; translate: calc(var(--turn) * -8%) 0; transition: none; }
+  .panels img, .panels li[data-open] img { scale: calc(1 + var(--far) * .22); translate: calc(var(--turn) * -8%) 0; transition: none; }
   .panels__text, .panels li[data-open] .panels__text { opacity: calc(1 - var(--far) * .75); transition: none; }
 
   .activities__picks[data-auto] [aria-pressed="true"]::after { animation: turn 6s linear; }
@@ -1085,3 +1085,7 @@ html { -webkit-tap-highlight-color: transparent; }
   .cards li:hover img { scale: 1.09; }
   .person:hover img, .gallery button:hover img { scale: 1; }
 }
+
+/* A group photograph shown whole */
+.cards[data-lead] li:first-child .cards__photo[data-whole] { flex: none; min-height: 0; }
+.cards[data-lead] li:first-child .cards__photo[data-whole] img { scale: 1; translate: none; animation: none; }

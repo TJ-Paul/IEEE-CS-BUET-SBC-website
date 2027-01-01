@@ -19,15 +19,26 @@ import { useChapter, useEvents } from "@/data/demo";
 import { type ChapterEvent, eventHref, formatDate, hasPage, type Lang, photoSrc } from "@/data/events";
 import type { Chapter } from "@/data/people";
 
-// Event, photograph, and how far across it (in %) the middle of the closed panel sits
-const featured: [string, string, number][] = [["devsprint-2024", "02", 45], ["gamejam-2023", "03", 45], ["how-to-research-paper", "02", 35], ["event-extraction", "01", 50], ["django-workshop", "02", 57]];
+// The picture row: the five latest events with photographs, then DevSprint. For each, its group photograph and how far across it
+// (in %) the middle of the closed panel sits. `as` places one as if it was held on that date, and newer events still go before it.
+const covers: Record<string, { photo: string; focus: number; as?: string }> = {
+  "future-of-ai-in-healthcare": { photo: "01", focus: 52 },
+  "privacy-avengers-roadshow": { photo: "01", focus: 45, as: "2026-10-10" },
+  "farewell-cse-20": { photo: "02", focus: 54 },
+  "gamefront-2026": { photo: "01", focus: 52 },
+  "club-fair-2026": { photo: "01", focus: 52 },
+  "devsprint-2024": { photo: "02", focus: 45 },
+};
+const always = "devsprint-2024";
 
 export function Home({ lang, built, chapter, today: builtOn }: { lang: Lang; built: ChapterEvent[]; chapter: Chapter; today: string }) {
-  const t = words[lang], { events, past, upcoming } = useEvents(built, builtOn), { applications, openNow } = useChapter(chapter, builtOn);
-  // An event or photograph taken off the site drops out of the row
-  const panels = featured.flatMap(([slug, id, focus]) => {
-    const e = events.find((x) => x.slug === slug), photo = e?.photos?.find((x) => x.id === id) ?? e?.photos?.[0];
-    return e && photo ? [{ href: eventHref(e), focus, title: e.title, when: formatDate(e, lang), summary: (lang === "bn" && e.summaryBn) || e.summary, src: asset(photoSrc(slug, photo.id)), alt: photo.alt }] : [];
+  const t = words[lang], { past, upcoming } = useEvents(built, builtOn), { applications, openNow } = useChapter(chapter, builtOn);
+  const pictured = past.filter((e) => e.photos?.length && !e.slug.startsWith("sample-"));
+  const placed = (e: ChapterEvent) => covers[e.slug]?.as ?? e.date;
+  const row = pictured.filter((e) => e.slug !== always).sort((a, b) => placed(b).localeCompare(placed(a))).slice(0, 5);
+  const panels = [...row, ...pictured.filter((e) => e.slug === always)].map((e) => {
+    const cover = covers[e.slug], photo = e.photos!.find((x) => x.id === cover?.photo) ?? e.photos![0];
+    return { href: eventHref(e), focus: cover?.focus ?? 50, title: e.title, when: formatDate(e, lang), summary: (lang === "bn" && e.summaryBn) || e.summary, src: asset(photoSrc(e.slug, photo.id)), alt: photo.alt };
   });
   // Events dated ahead if there are any real ones, otherwise the last four held
   const ahead = upcoming.filter((e) => !e.slug.startsWith("sample-"));
@@ -73,8 +84,8 @@ export function Home({ lang, built, chapter, today: builtOn }: { lang: Lang; bui
 
       <section className="section">
         <div className="wrap">
-          <div className="section__head"><h2>{t.recentEvents}</h2><Link href={to(lang, "/events")}>{t.viewAllEvents}</Link></div>
-          <EventCards lead lang={lang} events={past.filter((e) => e.photos).slice(0, 4)} />
+          <div className="section__head"><h2>{t.together}</h2><Link href={to(lang, "/events")}>{t.viewAllEvents}</Link></div>
+          <EventCards lead lang={lang} events={pictured.filter((e) => e.type === "Community").slice(0, 3)} />
           <Link className="btn btn--blue all-events" href={to(lang, "/events")}>{t.viewAllEvents}</Link>
         </div>
       </section>

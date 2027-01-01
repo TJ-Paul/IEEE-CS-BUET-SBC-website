@@ -234,6 +234,41 @@
     ]
   },
   {
+    "slug": "farewell-cse-20",
+    "title": "Farewell to CSE ’20",
+    "type": "Community",
+    "date": "2026-08-27",
+    "when": "August 2026",
+    "summary": "An evening of flowers, gifts and framed portraits for the seniors who led the chapter.",
+    "summaryBn": "চ্যাপ্টারের নেতৃত্ব দেওয়া সিনিয়রদের জন্য ফুল, উপহার আর ফ্রেমে বাঁধানো প্রতিকৃতির এক সন্ধ্যা।",
+    "links": [
+      {
+        "label": "Watch the farewell video",
+        "href": "https://www.facebook.com/reel/1697166584729670/"
+      }
+    ],
+    "photos": [
+      {
+        "id": "01",
+        "w": 1254,
+        "h": 679,
+        "alt": "CSE ’20 members with flowers, among the rest of the committee"
+      },
+      {
+        "id": "02",
+        "w": 1254,
+        "h": 760,
+        "alt": "Group photo with the farewell gifts"
+      },
+      {
+        "id": "03",
+        "w": 1254,
+        "h": 783,
+        "alt": "The committee presents a framed portrait"
+      }
+    ]
+  },
+  {
     "slug": "club-fair-2026",
     "title": "BUET Annual Club Fair",
     "type": "Community",

@@ -31,7 +31,6 @@ export type Award = { year: string; title: string; by: string };
 
 /** Won by the chapter and its members. Source: the chapter's Facebook page. A year is when it was won, or when we posted it. */
 export const chapterAwards: Award[] = [
-  { year: "2025", title: "Honda Y-E-S Award", by: "Sakif Naieb Raiyan, one of four recipients from Bangladesh" },
   { year: "2024", title: "Richard E. Merwin Student Scholarship", by: "Riad Ahmed Anonto" },
   { year: "2023", title: "Richard E. Merwin Student Scholarship", by: "Asif Azad (autumn) and Rasman Mubtasim Swargo (spring)" },
   { year: "2023", title: "Upsilon Pi Epsilon Honor Society Award", by: "Tanjeem Azwad Zaman" },
